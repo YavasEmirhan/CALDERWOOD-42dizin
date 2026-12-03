@@ -1,0 +1,9 @@
+{
+  "name": "calderwood-42dizin",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "check": "python3 qa/check.py"
+  }
+}
