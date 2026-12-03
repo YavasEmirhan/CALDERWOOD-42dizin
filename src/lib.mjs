@@ -1,4 +1,6 @@
-import { SITE, OFFICE, REVIEWS, PRODUCTS, TOWNS, ICON } from './data.mjs';
+import { SITE, OFFICE, REVIEWS, PRODUCTS, TOWNS, ICON, IMG, CLIENT } from './data.mjs';
+
+export const photo = (k, eager = true) => { const i = IMG[k]; return `<figure class="photo"><img src="${i.src}" alt="${esc(i.alt)}" width="1600" height="1200" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></figure>`; };
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -155,7 +157,7 @@ function header(page) {
     ? `<h3>Insurance</h3>${PRODUCTS.map(p => `<a href="${p.path}">${p.name}</a>`).join('')}<h3>Calderwood</h3>${L.nav.slice(1).map(([l, p]) => `<a href="${p}">${l}</a>`).join('')}`
     : L.nav.map(([l, p]) => `<a href="${p}">${l}</a>`).join('');
   return `<header class="nav"><div class="wrap"><a class="skip-link" href="#top">${L.skip}</a>
-  <a class="brand" href="${LANG_HOME[page.lang]}" aria-label="Calderwood Insurance Agency, ${L.home}"><span><b>CALDER</b><i>WOOD</i></span><small>Insurance Agency</small></a>
+  <a class="brand" href="${LANG_HOME[page.lang]}" aria-label="Calderwood Insurance Agency, ${L.home}"><img src="${CLIENT.logo}" alt="Calderwood Insurance Agency" width="98" height="40"></a>
   <ul class="nav__links">${items}<li class="lang" aria-label="Language">${langLinks}</li></ul>
   <a class="nav__tel" href="tel:${OFFICE.tel}">${OFFICE.phone}</a>
   <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="sheet">${L.menu}</button>
@@ -180,7 +182,7 @@ function footer(page) {
     <div><h3>${L.linksH}</h3><ul class="flinks" style="columns:1">${colA}</ul></div>
     <div><h3>${L.areasH}</h3><ul class="flinks">${colB}</ul></div>
   </div>
-  <div class="legal"><span>© 2026 ${OFFICE.name}</span><span>${L.legal[0]}</span><a href="/privacy-policy">${L.legal[1]}</a><a href="${OFFICE.facebook}">Facebook</a><a href="${OFFICE.instagram}">Instagram</a></div>
+  <div class="legal"><span>© 2026 ${OFFICE.name}</span><span>${L.legal[0]}</span><a href="/privacy-policy">${L.legal[1]}</a><a href="/photo-credits"${page.lang !== 'en' ? ' lang="en"' : ''}>Photo credits</a><a href="${OFFICE.facebook}">Facebook</a><a href="${OFFICE.instagram}">Instagram</a></div>
   </div></footer>
   <nav class="actionbar" aria-label="Quick contact"><a class="btn btn--secondary" href="tel:${OFFICE.tel}">${L.call}</a><a class="btn btn--secondary" href="sms:${OFFICE.sms}">${L.text}</a>${btn(L.quote, QUOTE_PATH[page.lang])}</nav>`;
 }

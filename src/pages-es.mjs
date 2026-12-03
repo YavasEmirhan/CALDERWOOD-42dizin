@@ -1,5 +1,5 @@
 import { OFFICE, ICON } from './data.mjs';
-import { hero, section, crumbs, quoteStarter, faq, faqSchema, steps, lawCard, quoteBtn, callBtn, btn, ratingFact } from './lib.mjs';
+import { photo, hero, section, crumbs, quoteStarter, faq, faqSchema, steps, lawCard, quoteBtn, callBtn, btn, ratingFact } from './lib.mjs';
 
 const ALT_HOME = { en: '/', es: '/es', tr: '/tr' };
 const ALT_QUOTE = { en: '/get-a-quote', es: '/es/cotizacion', tr: '/tr/teklif' };
@@ -59,7 +59,8 @@ const esAuto = {
   path: '/es/seguro-de-auto-mundelein', lang: 'es', alt: { en: '/insurance/auto', es: '/es/seguro-de-auto-mundelein' }, crumbs: [['Inicio', '/es'], ['Seguro de auto', '/es/seguro-de-auto-mundelein']],
   title: 'Seguro de Auto en Mundelein, IL | Atención en Español',
   desc: 'Seguro de auto en Mundelein con atención en español. Cobertura mínima de Illinois, choque, cobertura amplia y más. Llame al (224) 475-0195.',
-  body: hero({ crumbs: crumbs([['Inicio', '/es'], ['Seguro de auto', '/es/seguro-de-auto-mundelein']]), h1: 'Seguro de auto en Mundelein, IL', lead: 'En Calderwood Insurance le explicamos su seguro de auto en español, parte por parte, y le mostramos más de un precio. Atendemos en la oficina de Lake Street, por teléfono y por texto.', buttons: quoteBtn('es', 'Pida una cotización de auto') + callBtn('es'), facts: [ratingFact('es')], picture: lawCard('es') })
+  body: hero({ crumbs: crumbs([['Inicio', '/es'], ['Seguro de auto', '/es/seguro-de-auto-mundelein']]), h1: 'Seguro de auto en Mundelein, IL', lead: 'En Calderwood Insurance le explicamos su seguro de auto en español, parte por parte, y le mostramos más de un precio. Atendemos en la oficina de Lake Street, por teléfono y por texto.', buttons: quoteBtn('es', 'Pida una cotización de auto') + callBtn('es'), facts: [ratingFact('es')], picture: photo('auto') })
+  + section({ alt: true, head: 'El mínimo obligatorio en Illinois', intro: 'Esto es lo que la ley exige en todo carro registrado.', body: `<div class="split"><div class="prose"><p>El seguro mínimo paga los daños que usted causa a otros. No repara su propio carro.</p><p>Si su carro está financiado o en lease, el banco casi siempre exige también choque (collision) y cobertura amplia (comprehensive).</p></div><div>${lawCard('es')}</div></div>` })
   + section({ head: 'Qué cubre un seguro de auto', intro: 'Las dos primeras son obligatorias en Illinois. Las demás protegen su propio carro.', body: rows([
     ['Responsabilidad civil', 'Paga las lesiones y daños que usted cause a otras personas. El mínimo en Illinois es 25/50/20; recomendamos límites más altos.'],
     ['Conductor sin seguro', 'Paga sus lesiones si el otro conductor no tiene seguro. Obligatorio en Illinois con los mismos límites que su responsabilidad.'],
@@ -78,7 +79,7 @@ const esHomeIns = {
   path: '/es/seguro-de-casa', lang: 'es', alt: { en: '/insurance/home', es: '/es/seguro-de-casa' }, crumbs: [['Inicio', '/es'], ['Seguro de casa', '/es/seguro-de-casa']],
   title: 'Seguro de Casa en Mundelein, IL | Atención en Español',
   desc: 'Seguro de casa para dueños de vivienda en Mundelein y el condado de Lake, explicado en español. Llame o mande texto al (224) 475-0195.',
-  body: hero({ crumbs: crumbs([['Inicio', '/es'], ['Seguro de casa', '/es/seguro-de-casa']]), h1: 'Seguro de casa en Mundelein, IL', lead: 'Si compró casa o su renovación subió de precio, revisamos con usted cuánto costaría reconstruirla hoy, el deducible y los extras que le convienen, todo en español.', buttons: quoteBtn('es', 'Pida una cotización de casa') + callBtn('es'), facts: [ratingFact('es')], picture: quoteStarter('es', { pre: ['home'] }) })
+  body: hero({ crumbs: crumbs([['Inicio', '/es'], ['Seguro de casa', '/es/seguro-de-casa']]), h1: 'Seguro de casa en Mundelein, IL', lead: 'Si compró casa o su renovación subió de precio, revisamos con usted cuánto costaría reconstruirla hoy, el deducible y los extras que le convienen, todo en español.', buttons: quoteBtn('es', 'Pida una cotización de casa') + callBtn('es'), facts: [ratingFact('es')], picture: photo('home') })
   + section({ head: 'Qué cubre un seguro de casa', intro: 'Una póliza estándar tiene estas partes. Los límites los decidimos juntos.', body: rows([
     ['La casa', 'Reparar o reconstruir la casa después de incendio, viento, granizo, una tubería rota y otros daños cubiertos.'],
     ['Otras estructuras', 'Garaje separado, cobertizo o cerca.'],
@@ -95,7 +96,7 @@ const esRenters = {
   path: '/es/seguro-de-inquilinos', lang: 'es', alt: { en: '/insurance/renters', es: '/es/seguro-de-inquilinos' }, crumbs: [['Inicio', '/es'], ['Seguro de inquilinos', '/es/seguro-de-inquilinos']],
   title: 'Seguro de Inquilinos en Mundelein, IL | En Español',
   desc: 'Seguro de inquilinos (renters) en Mundelein, el condado de Lake y Chicago, explicado en español. Protege sus cosas y su responsabilidad.',
-  body: hero({ crumbs: crumbs([['Inicio', '/es'], ['Seguro de inquilinos', '/es/seguro-de-inquilinos']]), h1: 'Seguro de inquilinos en Mundelein, IL', lead: 'El seguro del dueño cubre el edificio, no sus cosas ni su responsabilidad. El seguro de inquilinos sí, y muchas veces baja el precio de su seguro de auto si los tiene juntos.', buttons: quoteBtn('es', 'Pida una cotización de inquilinos') + callBtn('es'), facts: [ratingFact('es')], picture: quoteStarter('es', { pre: ['renters'] }) })
+  body: hero({ crumbs: crumbs([['Inicio', '/es'], ['Seguro de inquilinos', '/es/seguro-de-inquilinos']]), h1: 'Seguro de inquilinos en Mundelein, IL', lead: 'El seguro del dueño cubre el edificio, no sus cosas ni su responsabilidad. El seguro de inquilinos sí, y muchas veces baja el precio de su seguro de auto si los tiene juntos.', buttons: quoteBtn('es', 'Pida una cotización de inquilinos') + callBtn('es'), facts: [ratingFact('es')], picture: photo('renters') })
   + section({ head: 'Qué cubre el seguro de inquilinos', body: rows([
     ['Sus pertenencias', 'Muebles, ropa, electrónicos y bicicletas por robo, incendio, humo o agua de una tubería rota.'],
     ['Responsabilidad civil', 'Si un invitado se lastima en su apartamento o el agua de su unidad daña al vecino de abajo.'],

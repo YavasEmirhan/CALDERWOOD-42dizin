@@ -17,6 +17,7 @@ Links in `dist/` are relative `.html` files so the site opens anywhere. On the l
 ## Before going live
 - Forms: set `data-endpoint` on each `form[data-quote-form]` to the agency's Web3Forms endpoint
 - 301 redirect `/auto-insurance-mundelein` → `/insurance/auto`, and non-www → www
-- Replace the text wordmark with the logo file (SVG), and the team initials with real photos
+- Photos: logo and founder photos load from calderwoodagency.com; product and town photos are licensed stand-ins listed on /photo-credits. Replace with the agency's own photos (office, team) when shot, and host all images locally on the live site
+- Bianca and Heather still show initials until their photos arrive
 - Confirm with the agency: weekend hours, Allstate name/logo use, team roles, privacy policy text
 - Spanish and Turkish copy reviewed by a native speaker

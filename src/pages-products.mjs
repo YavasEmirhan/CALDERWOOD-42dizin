@@ -1,5 +1,5 @@
 import { OFFICE } from './data.mjs';
-import { hero, section, crumbs, quoteStarter, reviewCards, faq, faqSchema, steps, lawCard, quoteBtn, callBtn, btn, ratingFact, esc } from './lib.mjs';
+import { photo, hero, section, crumbs, quoteStarter, reviewCards, faq, faqSchema, steps, lawCard, quoteBtn, callBtn, btn, ratingFact, esc } from './lib.mjs';
 import { ICON } from './data.mjs';
 
 const one = (k) => reviewCards(k).replace('class="reviews"', 'class="reviews" style="grid-template-columns:repeat(' + k.length + ',minmax(0,1fr))"');
@@ -12,7 +12,7 @@ function productPage(c) {
     path: c.path, lang: 'en', section: '/insurance', alt: c.alt, crumbs: cr,
     title: c.title, desc: c.desc,
     schema: [faqSchema(c.faq), { '@context': 'https://schema.org', '@type': 'Service', serviceType: c.crumb, provider: { '@id': 'https://www.calderwoodagency.com/#agency' }, areaServed: ['Mundelein, IL', 'Lake County, IL', 'Illinois', 'Wisconsin'] }],
-    body: hero({ crumbs: crumbs(cr), h1: c.h1, lead: c.lead, buttons: quoteBtn('en', c.cta) + callBtn(), facts: [ratingFact(), `${ICON.globe} English, Español, Türkçe`], picture: c.picture || quoteStarter('en', { pre: [c.id] }) })
+    body: hero({ crumbs: crumbs(cr), h1: c.h1, lead: c.lead, buttons: quoteBtn('en', c.cta) + callBtn(), facts: [ratingFact(), `${ICON.globe} English, Español, Türkçe`], picture: photo(c.id) })
       + section({ id: 'coverage', head: c.coverH, intro: c.coverI, body: rows })
       + (c.more ? section({ id: 'more', alt: true, head: c.more[0], intro: c.more[1], body: `<div class="split"><div class="prose">${c.more[2]}</div><div>${c.more[3] || ''}</div></div>` }) : '')
       + (c.extra || '')
@@ -29,7 +29,7 @@ const auto = productPage({
   desc: 'Car insurance from a local Mundelein agency. Liability, collision, comprehensive and uninsured motorist coverage. Call or text (224) 475-0195.',
   h1: 'Auto insurance in Mundelein, IL',
   lead: 'Calderwood Insurance Agency writes car insurance for drivers in Mundelein and across Illinois and Wisconsin, from our office at 529 N Lake St. We go through each coverage with you, in English, Spanish or Turkish, and show you more than one price.',
-  cta: 'Get an auto quote', picture: lawCard('en'),
+  cta: 'Get an auto quote',
   coverH: 'What a car insurance policy covers', coverI: 'The first two are what Illinois requires. The rest protect your own car and your own wallet.',
   cover: [
     ['Liability', 'Pays for injuries and damage you cause to other people and their property. Illinois requires at least 25/50/20; we usually suggest higher limits.'],
@@ -39,7 +39,7 @@ const auto = productPage({
     ['Medical payments', 'Helps with medical bills for you and your passengers after an accident, no matter who was at fault.'],
     ['Roadside and rental', 'Towing, jump-starts and a rental car while yours is in the shop. Small add-ons that matter in a Chicago-area winter.'],
   ],
-  extra: section({ id: 'save', alt: true, head: 'Ways to pay less without cutting coverage', intro: 'We check these with every auto quote. Which discounts apply depends on the company and on you.', body: `<div class="split"><div><ul class="ticks"><li>Put home or renters insurance on the same account as the car</li><li>Raise the collision deductible if you can cover it from savings</li><li>Add a young driver to the family policy instead of a separate one</li><li>Review the policy when you pay off a loan or the car gets older</li><li>Ask about safe-driving and good-student discounts</li></ul></div><div>${one(['aycil'])}</div></div>` }), extraAlt: true,
+  extra: section({ id: 'save', alt: true, head: 'Ways to pay less without cutting coverage', intro: 'We check these with every auto quote. Which discounts apply depends on the company and on you.', body: `<div class="split"><div><ul class="ticks"><li>Put home or renters insurance on the same account as the car</li><li>Raise the collision deductible if you can cover it from savings</li><li>Add a young driver to the family policy instead of a separate one</li><li>Review the policy when you pay off a loan or the car gets older</li><li>Ask about safe-driving and good-student discounts</li></ul></div><div>${lawCard('en')}</div></div>` }), extraAlt: true,
   ask: 'Have these ready: driver’s license numbers for everyone in the household, the VIN or year, make and model of each car, and your current declarations page if you have one.',
   reviews: ['calsie', 'henk'],
   faq: [

@@ -64,3 +64,31 @@ export const ICON = {
   star: s('<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'),
   arrow: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg>',
 };
+
+// Photographs. Client's own files are loaded from calderwoodagency.com; the rest are licensed stand-ins (see /photo-credits).
+const C = (f) => 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(f) + '?width=1600';
+const CP = (f) => 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(f.replace(/ /g, '_'));
+export const CLIENT = {
+  logo: 'https://www.calderwoodagency.com/logo.png',
+  seyda: 'https://www.calderwoodagency.com/seyda.png',
+  casey: 'https://www.calderwoodagency.com/casey.png',
+};
+export const IMG = {
+  auto: { src: 'https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL2ZsNTUxOTQ0NzI3My1pbWFnZS1reWJlaTEzZS5qcGc.jpg', alt: 'Cars driving on a snowy road in winter', by: 'rawpixel', lic: 'CC0', link: 'https://www.rawpixel.com/image/6042661/cars-snowy-road-free-public-domain-cc0-photo' },
+  home: { src: 'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvZnJoeWRlX3BhcmtfaG91c2VfMC1pbWFnZS1reWJiYXpxYy5qcGc.jpg', alt: 'A two-story family house with a front yard', by: 'rawpixel', lic: 'CC0', link: 'https://www.rawpixel.com/image/6023013/photo-image-public-domain-house-free' },
+  homesnow: { src: 'https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL3B4MTE0ODg1Ny1pbWFnZS1rd3Z3YmF5di5qcGc.jpg', alt: 'A house and street covered in snow', by: 'rawpixel', lic: 'CC0', link: 'https://www.rawpixel.com/image/5913696/image-public-domain-house-interior' },
+  renters: { src: 'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZmwxOTA3NTk1MzEwMy1pbWFnZS1reWJlbmtkbC5qcGc.jpg', alt: 'A bright apartment living and dining room', by: 'rawpixel', lic: 'CC0', link: 'https://www.rawpixel.com/image/6043333/photo-image-public-domain-table-room' },
+  condo: { src: 'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHUyMzQxNzQzLWltYWdlLWt3dnk4YTBuLmpwZw.jpg', alt: 'A row of townhomes and condominiums', by: 'rawpixel', lic: 'CC0', link: 'https://www.rawpixel.com/image/5925736/photo-image-cloud-public-domain-free' },
+  life: { src: 'https://cdn.stocksnap.io/img-thumbs/960w/CQWWN6LEJZ.jpg', alt: 'Parents and a child cooking together in the kitchen', by: 'Direct Media, StockSnap', lic: 'CC0', link: 'https://stocksnap.io/photo/family-kitchen-CQWWN6LEJZ' },
+  umbrella: { src: 'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvc2s5OTY2LWltYWdlLWt3dng3dXp2LmpwZw.jpg', alt: 'A backyard swimming pool behind a house at dusk', by: 'rawpixel', lic: 'CC0', link: 'https://www.rawpixel.com/image/5919803/photo-image-public-domain-house-interior' },
+  boat: { src: 'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvZnJtb3VudGFpbnNfbGFrZV9wb250b29uX2JvYXQtaW1hZ2Uta3ljZzcyZHUuanBn.jpg', alt: 'View from the helm of a pontoon boat on a lake', by: 'rawpixel', lic: 'CC0', link: 'https://www.rawpixel.com/image/6055531/free-public-domain-cc0-photo' },
+  motorcycle: { src: 'https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL2ZybW90b3JjeWNsZV9yb2FkX2Jtd19yMTAwLWltYWdlLWt5YmIzdWVpLmpwZw.jpg', alt: 'A motorcycle parked on a country road', by: 'rawpixel', lic: 'CC0', link: 'https://www.rawpixel.com/image/6021522/photo-image-public-domain-free' },
+  mundelein: { src: C('Downtown Mundelein.jpg'), alt: 'Downtown Mundelein, Illinois', by: 'SeymourHolcomb, Wikimedia Commons', lic: 'CC0', link: CP('Downtown Mundelein.jpg') },
+  libertyville: { src: C('Ansel B. Cook Home--Cook Memorial Library Libertyville Illinois 2020-2341.jpg'), alt: 'The Ansel B. Cook Home in Libertyville, Illinois', by: 'Paul R. Burley, Wikimedia Commons', lic: 'CC BY-SA 4.0', link: CP('Ansel B. Cook Home--Cook Memorial Library Libertyville Illinois 2020-2341.jpg') },
+  vernonhills: { src: C('Vernon Hills Metra Station Street 2021-06-05.jpg'), alt: 'Street by the Vernon Hills Metra station', by: 'Jacob J Mackenzie, Wikimedia Commons', lic: 'CC BY-SA 4.0', link: CP('Vernon Hills Metra Station Street 2021-06-05.jpg') },
+  grayslake: { src: C('Grayslake, IL, 4 days after the blizzard (5431747257).jpg'), alt: 'A snowy residential street in Grayslake after a blizzard', by: 'artistmac, Wikimedia Commons', lic: 'CC BY-SA 2.0', link: CP('Grayslake, IL, 4 days after the blizzard (5431747257).jpg') },
+  lakezurich: { src: C('Lakefront Promenade, Lake Zurich, IL, June 2009.jpg'), alt: 'The lakefront promenade in Lake Zurich, Illinois', by: 'MinimalRM, Wikimedia Commons', lic: 'CC BY-SA 3.0', link: CP('Lakefront Promenade, Lake Zurich, IL, June 2009.jpg') },
+  chicago: { src: C('Chicago sunrise 1.jpg'), alt: 'The Chicago skyline at sunrise over Lake Michigan', by: 'Daniel Schwen, Wikimedia Commons', lic: 'CC BY-SA 4.0', link: CP('Chicago sunrise 1.jpg') },
+  halfday: { src: C('Sunrise at Half Day Forest Preserve-Explore - Flickr - CheepShot (cropped).jpg'), alt: 'Sunrise over a lake at Half Day Forest Preserve in Lake County', by: 'CheepShot, Wikimedia Commons', lic: 'CC BY 2.0', link: CP('Sunrise at Half Day Forest Preserve-Explore - Flickr - CheepShot (cropped).jpg') },
+};
+IMG.business = IMG.mundelein;

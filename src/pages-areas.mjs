@@ -1,5 +1,5 @@
 import { OFFICE, ICON } from './data.mjs';
-import { hero, section, crumbs, quoteStarter, reviewCards, faq, faqSchema, lawCard, quoteBtn, callBtn, btn, ratingFact, areasMap } from './lib.mjs';
+import { photo, hero, section, crumbs, quoteStarter, reviewCards, faq, faqSchema, lawCard, quoteBtn, callBtn, btn, ratingFact, areasMap } from './lib.mjs';
 
 const one = (k) => reviewCards([k]).replace('class="reviews"', 'class="reviews" style="grid-template-columns:1fr"');
 const linkRow = (items) => `<div class="towns">${items.map(([l, p]) => `<a class="town" href="${p}"><strong>${l}</strong><span aria-hidden="true">→</span></a>`).join('')}</div>`;
@@ -9,7 +9,7 @@ function townPage(c) {
   return {
     path: c.path, lang: 'en', section: '/areas', crumbs: cr, title: c.title, desc: c.desc,
     schema: [faqSchema(c.faq)],
-    body: hero({ crumbs: crumbs(cr), h1: c.h1, lead: c.lead, buttons: quoteBtn('en', c.cta) + callBtn(), facts: [ratingFact(), `${ICON.pin} Office: 529 N Lake St, Mundelein`], picture: c.picture || quoteStarter('en', { pre: c.pre }) })
+    body: hero({ crumbs: crumbs(cr), h1: c.h1, lead: c.lead, buttons: quoteBtn('en', c.cta) + callBtn(), facts: [ratingFact(), `${ICON.pin} Office: 529 N Lake St, Mundelein`], picture: photo(c.img) })
       + section({ id: 'local', head: c.localH, intro: c.localI, body: `<div class="split"><div class="prose">${c.local}</div><div>${c.side || one(c.review)}</div></div>` })
       + section({ id: 'service', alt: true, head: c.serviceH || `How we work with ${c.town} clients`, body: `<ul class="rows">${c.service.map(([h, p]) => `<li><strong>${h}</strong><p>${p}</p></li>`).join('')}</ul>` })
       + section({ id: 'questions', head: `Questions from ${c.town}`, body: faq(c.faq) })
@@ -25,7 +25,7 @@ const visit = (town) => [
 ];
 
 const libHome = townPage({
-  path: '/home-insurance-libertyville', town: 'Libertyville', crumb: 'Home insurance, Libertyville',
+  path: '/home-insurance-libertyville', img: 'libertyville', town: 'Libertyville', crumb: 'Home insurance, Libertyville',
   title: 'Home Insurance in Libertyville, IL | Calderwood Insurance',
   desc: 'Home insurance for Libertyville homeowners from Calderwood Insurance, the family-run agency next door in Mundelein. Call or text (224) 475-0195.',
   h1: 'Home insurance in Libertyville, IL',
@@ -44,15 +44,15 @@ const libHome = townPage({
 });
 
 const libAuto = townPage({
-  path: '/auto-insurance-libertyville', town: 'Libertyville', crumb: 'Auto insurance, Libertyville',
+  path: '/auto-insurance-libertyville', img: 'homesnow', town: 'Libertyville', crumb: 'Auto insurance, Libertyville',
   title: 'Auto Insurance in Libertyville, IL | Calderwood Insurance',
   desc: 'Car insurance for Libertyville drivers from Calderwood Insurance in neighboring Mundelein. Real people, three languages, more than one price.',
   h1: 'Auto insurance in Libertyville, IL',
   lead: 'Libertyville drivers come to our office on Lake Street for car insurance that is explained, not just sold. We compare limits and deductibles with you and add the family’s other cars and drivers to one account.',
-  cta: 'Get an auto quote', pre: ['auto'], picture: lawCard('en'),
+  cta: 'Get an auto quote', pre: ['auto'],
   localH: 'Car insurance questions we hear from Libertyville families', localI: 'Most of them come up when something in the household changes.',
   local: `<p><strong>A teenager gets a license.</strong> Adding a young driver to the family policy is almost always cheaper than a separate policy, and we look for good-student and driver-training discounts.</p><p><strong>Commuting changes.</strong> Driving less, working from home or switching to the train can lower the premium. Tell us how you use each car.</p><p><strong>A new or leased car.</strong> Lenders and lease companies require collision and comprehensive, and a new car may need gap coverage. We check the paperwork with you.</p>`,
-  side: `<div>${one('calsie')}</div>`,
+  side: `<div>${lawCard('en')}</div>`,
   service: visit('Libertyville'),
   faq: [
     ['What car insurance do I need in Libertyville?', 'Illinois requires 25/50/20 liability and uninsured motorist coverage. Most families also carry collision and comprehensive and higher liability limits.'],
@@ -63,7 +63,7 @@ const libAuto = townPage({
 });
 
 const vh = townPage({
-  path: '/auto-insurance-vernon-hills', town: 'Vernon Hills', crumb: 'Auto insurance, Vernon Hills',
+  path: '/auto-insurance-vernon-hills', img: 'vernonhills', town: 'Vernon Hills', crumb: 'Auto insurance, Vernon Hills',
   title: 'Auto Insurance in Vernon Hills, IL | Calderwood Insurance',
   desc: 'Car insurance for Vernon Hills drivers from a family-run Mundelein agency. Leases, new cars, teen drivers. Call or text (224) 475-0195.',
   h1: 'Auto insurance in Vernon Hills, IL',
@@ -82,7 +82,7 @@ const vh = townPage({
 });
 
 const gl = townPage({
-  path: '/auto-insurance-grayslake', town: 'Grayslake', crumb: 'Auto insurance, Grayslake',
+  path: '/auto-insurance-grayslake', img: 'grayslake', town: 'Grayslake', crumb: 'Auto insurance, Grayslake',
   title: 'Auto Insurance in Grayslake, IL | Calderwood Insurance',
   desc: 'Car insurance for Grayslake drivers from Calderwood Insurance in Mundelein. Winter driving, deer collisions, comprehensive and more.',
   h1: 'Auto insurance in Grayslake, IL',
@@ -101,7 +101,7 @@ const gl = townPage({
 });
 
 const lz = townPage({
-  path: '/home-insurance-lake-zurich', town: 'Lake Zurich', crumb: 'Home insurance, Lake Zurich',
+  path: '/home-insurance-lake-zurich', img: 'lakezurich', town: 'Lake Zurich', crumb: 'Home insurance, Lake Zurich',
   title: 'Home Insurance in Lake Zurich, IL | Calderwood Insurance',
   desc: 'Home insurance for Lake Zurich homeowners, including flood and water backup questions. Calderwood Insurance, Mundelein. (224) 475-0195.',
   h1: 'Home insurance in Lake Zurich, IL',
@@ -120,7 +120,7 @@ const lz = townPage({
 });
 
 const chicago = townPage({
-  path: '/insurance-agent-chicago', town: 'Chicago', crumb: 'Insurance agent, Chicago',
+  path: '/insurance-agent-chicago', img: 'chicago', town: 'Chicago', crumb: 'Insurance agent, Chicago',
   title: 'Insurance Agent for Chicago Families | Calderwood Insurance',
   desc: 'A licensed Illinois insurance agency serving Chicago by phone, text and Zoom, in English, Spanish and Turkish. Auto, renters, home and life.',
   h1: 'Insurance agent for Chicago, by phone, text and Zoom',
@@ -140,12 +140,12 @@ const chicago = townPage({
 });
 
 const illinois = townPage({
-  path: '/insurance-agency-illinois', town: 'Illinois', crumb: 'Insurance agency, Illinois',
+  path: '/insurance-agency-illinois', img: 'halfday', town: 'Illinois', crumb: 'Insurance agency, Illinois',
   title: 'Illinois Insurance Agency, Licensed in IL & WI | Calderwood',
   desc: 'Calderwood Insurance Agency writes auto, home, renters, life and business insurance across Illinois and Wisconsin, from Mundelein, by phone and Zoom.',
   h1: 'Insurance agency serving all of Illinois',
   lead: 'From our office in Mundelein we insure families and small businesses across Illinois, and in Wisconsin too. Distance does not change the service: one contact person, three languages and every option explained.',
-  cta: 'Get a quote', pre: ['auto', 'home'], picture: lawCard('en'),
+  cta: 'Get a quote', pre: ['auto', 'home'],
   serviceH: 'How we work with clients across Illinois',
   localH: 'Illinois rules worth knowing', localI: 'A few state-specific facts that change what you buy.',
   local: `<p><strong>Auto insurance is required.</strong> Every registered car needs 25/50/20 liability and uninsured motorist coverage at the same injury limits.</p><p><strong>Home insurance prices have risen fast.</strong> Many Illinois homeowners saw large renewal increases in the last few years. A new law signed in August 2026 lets the Illinois Department of Insurance review home and auto rate increases and requires 60 days’ notice before renewal increases above 10%. It takes effect on July 1, 2027.</p><p><strong>Flood is never in a home policy.</strong> It is a separate policy everywhere in the state.</p>`,

@@ -1,15 +1,15 @@
-import { OFFICE, PRODUCTS, ICON } from './data.mjs';
-import { hero, section, crumbs, quoteStarter, productCards, reviewCards, faq, faqSchema, steps, areasMap, townLinks, quoteBtn, callBtn, btn, ratingFact, esc } from './lib.mjs';
+import { OFFICE, PRODUCTS, ICON, IMG, CLIENT } from './data.mjs';
+import { photo, hero, section, crumbs, quoteStarter, productCards, reviewCards, faq, faqSchema, steps, areasMap, townLinks, quoteBtn, callBtn, btn, ratingFact, esc } from './lib.mjs';
 
 const ALT_HOME = { en: '/', es: '/es', tr: '/tr' };
 const ALT_QUOTE = { en: '/get-a-quote', es: '/es/cotizacion', tr: '/tr/teklif' };
 
 const team = `<div class="team">
-${[['SC', 'Seyda Calderwood', 'Founder. More than two decades in financial services, five-plus years in insurance.'],
-   ['CC', 'Casey Calderwood', 'Founder and policy strategy advisor. Runs the office day to day.'],
+${[[CLIENT.seyda, 'Seyda Calderwood', 'Founder. More than two decades in financial services, five-plus years in insurance.'],
+   [CLIENT.casey, 'Casey Calderwood', 'Founder and policy strategy advisor. Runs the office day to day.'],
    ['BV', 'Bianca Vargas', 'Calderwood team. Named in our Google reviews for quick, same-day help.'],
    ['H', 'Heather', 'Calderwood team. Handles home, auto and umbrella policies with clients.']]
-  .map(([i, n, r]) => `<article class="person"><div class="person__pic" role="img" aria-label="${n}">${i}</div><div class="person__body"><h3>${n}</h3><p>${r}</p></div></article>`).join('')}
+  .map(([i, n, r]) => `<article class="person">${i.startsWith('http') ? `<div class="person__pic"><img src="${i}" alt="${n}" loading="lazy" width="450" height="450"></div>` : `<div class="person__pic" role="img" aria-label="${n}">${i}</div>`}<div class="person__body"><h3>${n}</h3><p>${r}</p></div></article>`).join('')}
 </div>`;
 
 const posts3 = `<div class="posts">
@@ -152,4 +152,13 @@ const redirect = {
   raw: `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Auto insurance in Mundelein</title><meta name="robots" content="noindex"><link rel="canonical" href="https://www.calderwoodagency.com/insurance/auto"><meta http-equiv="refresh" content="0; url=insurance/auto.html"></head><body><p>This page moved to <a href="/insurance/auto">Auto insurance in Mundelein</a>.</p><!-- Live site: permanent 301 redirect /auto-insurance-mundelein -> /insurance/auto --></body></html>`,
 };
 
-export default [home, insuranceHub, areas, getQuote, reviews, about, contact, privacy, thanks, redirect];
+
+const seenImg = new Set();
+const credits = {
+  path: '/photo-credits', lang: 'en', crumbs: [['Home', '/'], ['Photo credits', '/photo-credits']],
+  title: 'Photo Credits | Calderwood Insurance Agency',
+  desc: 'Sources and licenses for the photographs used on the Calderwood Insurance Agency website, including Wikimedia Commons, rawpixel and StockSnap images.',
+  body: section({ body: `${crumbs([['Home', '/'], ['Photo credits', '/photo-credits']])}<div class="prose"><h1>Photo credits</h1><p>Photographs of Seyda and Casey Calderwood and the logo belong to Calderwood Insurance Agency. The other photographs are used under the licenses below.</p><ul class="credits-list">${Object.values(IMG).filter(i => !seenImg.has(i.src) && seenImg.add(i.src)).map(i => `<li>${esc(i.alt)}: <a href="${i.link}">${esc(i.by)}</a>, ${i.lic}</li>`).join('')}</ul></div>` }),
+};
+
+export default [credits, home, insuranceHub, areas, getQuote, reviews, about, contact, privacy, thanks, redirect];
