@@ -58,9 +58,10 @@ export function hero({ crumbs: cr = '', h1, lead, buttons = '', facts = [], pict
   <div data-enter>${picture}</div></div></div></section>`;
 }
 
-export const teamWall = (lang = 'en') => {
+export const AGENTS = ['agent05', 'agent02', 'agent01', 'agent03', 'agent04', 'agent06'];
+export const teamWall = (lang = 'en', cls = 'teamwall') => {
   const alt = { en: 'Calderwood Insurance team member', es: 'Miembro del equipo de Calderwood Insurance', tr: 'Calderwood Insurance ekibinden' }[lang];
-  return `<div class="teamwall">${[['seyda', 'Seyda Calderwood'], ['casey', 'Casey Calderwood'], ['agent03', alt], ['agent04', alt]].map(([f, a], i) => `<figure class="tw tw--${i}"><img src="/assets/team/${f}.webp" alt="${a}" width="720" height="900"${i ? ' loading="lazy"' : ' fetchpriority="high"'}></figure>`).join('')}</div>`;
+  return `<div class="${cls}">${AGENTS.map((f, i) => `<figure class="tw"><img src="/assets/team/${f}.webp" alt="${alt}" width="640" height="800"${i < 3 && cls === 'teamwall' ? ' fetchpriority="high"' : ' loading="lazy"'}></figure>`).join('')}</div>`;
 };
 
 export function treeHero({ h1, lead, buttons = '', facts = [], picture = '', lang = 'en' }) {

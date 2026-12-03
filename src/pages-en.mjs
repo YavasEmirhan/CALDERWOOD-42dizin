@@ -1,16 +1,10 @@
 import { OFFICE, PRODUCTS, ICON, IMG, CLIENT } from './data.mjs';
-import { photo, treeHero, hero, section, crumbs, quoteStarter, productCards, reviewCards, faq, faqSchema, steps, areasMap, townLinks, quoteBtn, callBtn, btn, ratingFact, esc, UI } from './lib.mjs';
+import { photo, treeHero, teamWall, hero, section, crumbs, quoteStarter, productCards, reviewCards, faq, faqSchema, steps, areasMap, townLinks, quoteBtn, callBtn, btn, ratingFact, esc, UI } from './lib.mjs';
 
 const ALT_HOME = { en: '/', es: '/es', tr: '/tr' };
 const ALT_QUOTE = { en: '/get-a-quote', es: '/es/cotizacion', tr: '/tr/teklif' };
 
-const team = `<div class="team">
-${[[CLIENT.seyda, 'Seyda Calderwood', 'Founder. More than two decades in financial services, five-plus years in insurance.'],
-   [CLIENT.casey, 'Casey Calderwood', 'Founder and policy strategy advisor. Runs the office day to day.'],
-   ['BV', 'Bianca Vargas', 'Calderwood team. Named in our Google reviews for quick, same-day help.'],
-   ['H', 'Heather', 'Calderwood team. Handles home, auto and umbrella policies with clients.']]
-  .map(([i, n, r]) => `<article class="person">${i.startsWith('/') ? `<div class="person__pic"><img src="${i}" alt="${n}" loading="lazy" width="450" height="450"></div>` : `<div class="person__pic" role="img" aria-label="${n}">${i}</div>`}<div class="person__body"><h3>${n}</h3><p>${r}</p></div></article>`).join('')}
-</div>`;
+const team = teamWall('en', 'teamgrid');
 
 const posts3 = `<div class="posts">
 <a class="post" href="/blog/home-insurance-renewal-went-up-illinois"><span class="tag">Home</span><h3>Your home insurance renewal went up. What to check first</h3><p>Five things to look at before you sign the renewal, from dwelling limits to the deductible.</p></a>
@@ -30,7 +24,7 @@ const home = {
   })
   + section({ id: 'insurance', head: 'Insurance we write at the Mundelein office', intro: 'Nine kinds of coverage from one local team. Keep home and auto together and you usually pay less than buying them apart.', body: productCards() })
   + section({ id: 'bundle', alt: true, body: `<div class="split"><div><span class="label">Home, auto and the rest in one place</span><h2>One call when your life changes</h2><p class="lead" style="margin-top:24px">New car, new baby, a teenager getting a license, a rental property. We look at all your policies together, so nothing is covered twice and nothing falls through.</p><ul class="ticks"><li>A yearly review of limits and deductibles, before your renewal</li><li>Claims can be started with us in the office</li><li>One contact person who knows your file</li></ul><div class="btn-row">${btn('See home insurance', '/insurance/home', 'secondary')}</div></div><div>${reviewCards(['linda']).replace('class="reviews"', 'class="reviews" style="grid-template-columns:1fr"')}</div></div>` })
-  + section({ id: 'team', head: 'The people who answer the phone', intro: 'A husband-and-wife agency with a small team. When you call, you talk to someone in the Mundelein office.', body: team })
+  + section({ id: 'team', head: 'The people who answer the phone', intro: 'A family-run agency with a team of licensed agents. When you call, you talk to someone in the Mundelein office.', body: team })
   + section({ id: 'reviews', alt: true, head: 'What clients say on Google', intro: `${ratingFact()}. A few of them, word for word.`, body: reviewCards(['aycil', 'chevy', 'henk']) + `<div class="btn-row" style="margin-top:32px">${btn('Read all reviews', '/reviews', 'secondary')}</div>` })
   + section({ id: 'areas', head: 'Mundelein, Lake County and the rest of Illinois', intro: 'The office is in Mundelein. We also write policies for families across Illinois and Wisconsin by phone, text and Zoom.', body: `<div class="split"><div>${areasMap()}</div><div>${townLinks()}</div></div>` })
   + section({ id: 'languages', navy: true, head: 'Insurance in English, Spanish and Turkish', intro: 'Ask for the language you are most comfortable in. Forms, coverage and claims explained the same way.', body: `<div class="langband"><a class="lcard" href="/insurance" lang="en"><strong>English</strong><span>All insurance pages and the full quote form.</span></a><a class="lcard" href="/es" lang="es"><strong>Español</strong><span>Seguro de auto, casa e inquilinos en Mundelein.</span></a><a class="lcard" href="/tr" lang="tr"><strong>Türkçe</strong><span>Chicago ve çevresinde Türkçe sigorta hizmeti.</span></a></div>` })
@@ -110,7 +104,7 @@ const about = {
   title: 'About Calderwood Insurance Agency | Mundelein, IL',
   desc: 'Calderwood Insurance Agency is a family-run agency in Mundelein, IL, founded by Seyda and Casey Calderwood. Licensed in Illinois and Wisconsin.',
   body: hero({ crumbs: crumbs([['Home', '/'], ['About', '/about']]), h1: 'A family-run insurance agency on Lake Street', lead: 'Seyda and Casey Calderwood built this agency to work the way they would want to be treated: one office, people who pick up, and policies explained in a language you are comfortable in.', buttons: quoteBtn() + callBtn(), picture: reviewCards(['chevy']).replace('class="reviews"', 'class="reviews" style="grid-template-columns:1fr"') })
-  + section({ head: 'The Calderwood team', intro: 'Founders and the people clients name in their reviews.', body: team })
+  + section({ head: 'The Calderwood team', intro: 'The licensed agents who work with clients at the Mundelein office.', body: team })
   + section({ alt: true, head: 'Seyda and Casey Calderwood', body: `<div class="split"><div class="prose"><h3 style="margin-top:0">Seyda Calderwood, founder</h3><p>Seyda brings more than two decades in financial services and over five years in insurance to every client meeting. Outside the office she is active in the Rotary Club of Chicago, where she serves in its leadership, and with the Rotary One Foundation as a trustee and board director.</p></div><div class="prose"><h3 style="margin-top:0">Casey Calderwood, founder</h3><p>Casey runs the day-to-day of the agency. As policy strategy advisor he helps families and business owners line up their coverage with their long-term plans, and he is the person many clients call when something changes.</p></div></div>` })
   + section({ head: 'How the office works', body: `<ul class="rows"><li><strong>Languages</strong><p>English, Spanish and Turkish. Ask for your language when you call or on the quote form.</p></li><li><strong>Licenses</strong><p>Licensed in Illinois and Wisconsin for personal and business insurance.</p></li><li><strong>Claims</strong><p>You can start a claim with us in the office, and we stay with you until it is settled.</p></li><li><strong>Ways to reach us</strong><p>Phone and text at ${OFFICE.phone}, email, Zoom, or the office at 529 N Lake St, Mundelein.</p></li></ul>` }),
 };

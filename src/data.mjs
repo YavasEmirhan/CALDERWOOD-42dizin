@@ -70,8 +70,6 @@ const C = (f) => 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encode
 const CP = (f) => 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(f.replace(/ /g, '_'));
 export const CLIENT = {
   logo: '/assets/brand/logo_h_renkli_crop.svg', logoWhite: '/assets/brand/logo_h_beyaz_crop.svg',
-  seyda: '/assets/team/seyda.webp',
-  casey: '/assets/team/casey.webp',
 };
 export const IMG = {
   auto: { src: 'https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL2ZsNTUxOTQ0NzI3My1pbWFnZS1reWJlaTEzZS5qcGc.jpg', alt: 'Cars driving on a snowy road in winter', by: 'rawpixel', lic: 'CC0', link: 'https://www.rawpixel.com/image/6042661/cars-snowy-road-free-public-domain-cc0-photo' },
