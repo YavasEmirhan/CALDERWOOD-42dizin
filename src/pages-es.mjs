@@ -1,5 +1,5 @@
 import { OFFICE, ICON } from './data.mjs';
-import { photo, hero, section, crumbs, quoteStarter, faq, faqSchema, steps, lawCard, quoteBtn, callBtn, btn, ratingFact } from './lib.mjs';
+import { photo, treeHero, hero, section, crumbs, quoteStarter, faq, faqSchema, steps, lawCard, quoteBtn, callBtn, btn, ratingFact } from './lib.mjs';
 
 const ALT_HOME = { en: '/', es: '/es', tr: '/tr' };
 const ALT_QUOTE = { en: '/get-a-quote', es: '/es/cotizacion', tr: '/tr/teklif' };
@@ -28,10 +28,10 @@ export function localForm(lang) {
 }
 
 const esHome = {
-  path: '/es', lang: 'es', alt: ALT_HOME, crumbs: [['Inicio', '/es']],
+  path: '/es', lang: 'es', alt: ALT_HOME, tree: true, crumbs: [['Inicio', '/es']],
   title: 'Agencia de Seguros en Mundelein, IL | Hablamos Español',
   desc: 'Calderwood Insurance Agency en Mundelein: seguro de auto, casa e inquilinos con atención en español. Llame o mande texto al (224) 475-0195.',
-  body: hero({
+  body: treeHero({
     h1: 'Agencia de seguros en Mundelein, IL. Hablamos español.',
     lead: 'Seguro de auto, casa, inquilinos y vida para familias de Mundelein y el condado de Lake. Le explicamos cada parte de la póliza en español, en la oficina de 529 N Lake St, por teléfono o por texto.',
     buttons: quoteBtn('es') + callBtn('es'), facts: [ratingFact('es'), `${ICON.shield} Licencia en Illinois y Wisconsin`],

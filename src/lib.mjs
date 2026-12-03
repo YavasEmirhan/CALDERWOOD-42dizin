@@ -57,6 +57,13 @@ export function hero({ crumbs: cr = '', h1, lead, buttons = '', facts = [], pict
   <div data-enter>${picture}</div></div></div></section>`;
 }
 
+export function treeHero({ h1, lead, buttons = '', facts = [], picture = '' }) {
+  return `<section class="hero hero--tree"><div class="wrap"><div class="split">
+  <div class="hero__text" data-enter><h1>${h1}</h1><p class="lead">${lead}</p>${buttons ? `<div class="btn-row">${buttons}</div>` : ''}${facts.length ? `<ul class="facts">${facts.map(f => `<li>${f}</li>`).join('')}</ul>` : ''}</div>
+  <div class="tree-stage" data-tree aria-hidden="true"><canvas></canvas></div>
+  <div data-enter>${picture}</div></div></div></section>`;
+}
+
 export const section = ({ id = '', alt = false, navy = false, head = '', intro = '', body = '' }) =>
   `<section class="section${alt ? ' section--alt' : ''}${navy ? ' section--navy' : ''}"${id ? ` id="${id}"` : ''}><div class="wrap">${head ? `<div class="section-head"><h2>${head}</h2>${intro ? `<p class="muted">${intro}</p>` : '<span></span>'}</div>` : ''}${body}</div></section>`;
 
@@ -120,8 +127,8 @@ export function areasMap() {
   <path d="M30 190 C140 182 300 186 500 176" stroke="#E4D9C8" stroke-width="10" fill="none"/>
   <path d="M232 20 C230 120 234 220 228 330" stroke="#E4D9C8" stroke-width="10" fill="none"/>
   <text x="488" y="166" font-size="12" fill="#6B7586" text-anchor="end">Route 176</text><text x="242" y="34" font-size="12" fill="#6B7586">Lake St / Route 45</text>
-  ${towns.filter(t => !t[3]).map(([n, x, y]) => `<line x1="230" y1="190" x2="${x}" y2="${y}" stroke="#174988" stroke-opacity=".25" stroke-dasharray="4 5"/>`).join('')}
-  ${towns.map(([n, x, y, main, href]) => `<a href="${href}"><circle class="hit" cx="${x}" cy="${y}" r="24"/><circle cx="${x}" cy="${y}" r="${main ? 13 : 8}" fill="${main ? '#D98429' : '#174988'}" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y - (main ? 22 : 16)}" font-size="${main ? 17 : 15}" font-weight="500" text-anchor="middle">${n}</text></a>`).join('')}
+  ${towns.filter(t => !t[3]).map(([n, x, y]) => `<line x1="230" y1="190" x2="${x}" y2="${y}" stroke="#1B3357" stroke-opacity=".25" stroke-dasharray="4 5"/>`).join('')}
+  ${towns.map(([n, x, y, main, href]) => `<a href="${href}"><circle class="hit" cx="${x}" cy="${y}" r="24"/><circle cx="${x}" cy="${y}" r="${main ? 13 : 8}" fill="${main ? '#AB8C35' : '#1B3357'}" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y - (main ? 22 : 16)}" font-size="${main ? 17 : 15}" font-weight="500" text-anchor="middle">${n}</text></a>`).join('')}
   <text x="230" y="226" font-size="12" text-anchor="middle" fill="#4F5B6E">Our office, 529 N Lake St</text>
   </svg></div>`;
 }
@@ -157,7 +164,7 @@ function header(page) {
     ? `<h3>Insurance</h3>${PRODUCTS.map(p => `<a href="${p.path}">${p.name}</a>`).join('')}<h3>Calderwood</h3>${L.nav.slice(1).map(([l, p]) => `<a href="${p}">${l}</a>`).join('')}`
     : L.nav.map(([l, p]) => `<a href="${p}">${l}</a>`).join('');
   return `<header class="nav"><div class="wrap"><a class="skip-link" href="#top">${L.skip}</a>
-  <a class="brand" href="${LANG_HOME[page.lang]}" aria-label="Calderwood Insurance Agency, ${L.home}"><img src="${CLIENT.logo}" alt="Calderwood Insurance Agency" width="98" height="40"></a>
+  <a class="brand" href="${LANG_HOME[page.lang]}" aria-label="Calderwood Insurance Agency, ${L.home}"><img src="${CLIENT.logo}" alt="Calderwood Insurance Agency" width="229" height="30"></a>
   <ul class="nav__links">${items}<li class="lang" aria-label="Language">${langLinks}</li></ul>
   <a class="nav__tel" href="tel:${OFFICE.tel}">${OFFICE.phone}</a>
   <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="sheet">${L.menu}</button>
@@ -174,7 +181,7 @@ function footer(page) {
   const colB = isEn ? [['Mundelein & nearby towns', '/areas'], ['Chicago', '/insurance-agent-chicago'], ['Illinois', '/insurance-agency-illinois'], ['Reviews', '/reviews'], ['About us', '/about'], ['Blog', '/blog'], ['Contact', '/contact'], ['Español', '/es'], ['Türkçe', '/tr']].map(([l, p]) => `<li><a href="${p}">${l}</a></li>`).join('')
     : [['Auto insurance', '/insurance/auto'], ['Home insurance', '/insurance/home'], ['Reviews', '/reviews'], ['About us', '/about'], ['Contact', '/contact']].map(([l, p]) => `<li><a href="${p}" lang="en">${l}</a></li>`).join('');
   return `<footer class="closing" id="contact-footer"><div class="wrap">
-  <div class="close-row"><div><h2>${L.closeH}</h2><p>${L.closeP}</p></div><div class="btn-row">${btn(L.quote, QUOTE_PATH[page.lang], 'light')}<a class="btn btn--secondary" style="color:#fff;border-color:#fff" href="sms:${OFFICE.sms}">${L.text} ${OFFICE.phone}</a></div></div>
+  <img class="brand-foot" src="${CLIENT.logoWhite}" alt="Calderwood" width="260" height="34"><div class="close-row"><div><h2>${L.closeH}</h2><p>${L.closeP}</p></div><div class="btn-row">${btn(L.quote, QUOTE_PATH[page.lang], 'light')}<a class="btn btn--secondary" style="color:#fff;border-color:#fff" href="sms:${OFFICE.sms}">${L.text} ${OFFICE.phone}</a></div></div>
   <div class="visit">
     <div><h3>${L.visitH}</h3><p class="addr">${OFFICE.street}<br>${OFFICE.city}, ${OFFICE.region} ${OFFICE.zip}</p><a href="${OFFICE.maps}">${L.directions}</a>
     <h3 style="margin-top:32px">${L.hoursH}</h3><dl class="hours" data-tz="America/Chicago">${L.days.map(([d, h, k]) => `<dt data-days="${k}">${d}</dt><dd>${h}</dd>`).join('')}</dl>
@@ -203,8 +210,8 @@ ${page.noindex ? '<meta name="robots" content="noindex">' : ''}
 <link rel="canonical" href="${url}">${alts}
 <meta property="og:type" content="${page.ogType || 'website'}"><meta property="og:title" content="${esc(page.title)}"><meta property="og:description" content="${esc(page.desc)}"><meta property="og:url" content="${url}"><meta property="og:locale" content="${{ en: 'en_US', es: 'es_US', tr: 'tr_TR' }[page.lang]}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FBF8F3">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23174988'/%3E%3Cpath d='M21 11.5a7 7 0 1 0 0 9' stroke='%23D98429' stroke-width='3.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#F7F5EF">
+<link rel="icon" href="/assets/brand/profil_bg_renkli.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
@@ -216,7 +223,7 @@ ${header(page)}
 ${page.body}
 </main>
 ${footer(page)}
-<script src="/assets/site.js"></script>
+<script src="/assets/site.js"></script>${page.tree ? '\n<script type="module" src="/assets/tree3d.js"></script>' : ''}
 </body>
 </html>`;
 }

@@ -1,5 +1,5 @@
 import { OFFICE, PRODUCTS, ICON, IMG, CLIENT } from './data.mjs';
-import { photo, hero, section, crumbs, quoteStarter, productCards, reviewCards, faq, faqSchema, steps, areasMap, townLinks, quoteBtn, callBtn, btn, ratingFact, esc } from './lib.mjs';
+import { photo, treeHero, hero, section, crumbs, quoteStarter, productCards, reviewCards, faq, faqSchema, steps, areasMap, townLinks, quoteBtn, callBtn, btn, ratingFact, esc } from './lib.mjs';
 
 const ALT_HOME = { en: '/', es: '/es', tr: '/tr' };
 const ALT_QUOTE = { en: '/get-a-quote', es: '/es/cotizacion', tr: '/tr/teklif' };
@@ -18,10 +18,10 @@ const posts3 = `<div class="posts">
 </div>`;
 
 const home = {
-  path: '/', lang: 'en', alt: ALT_HOME, section: '/',
+  path: '/', lang: 'en', alt: ALT_HOME, section: '/', tree: true,
   title: 'Insurance Agency in Mundelein, IL | Calderwood Insurance',
   desc: 'Family-owned insurance agency on Lake Street in Mundelein. Auto, home, renters and life insurance in English, Spanish and Turkish. Call (224) 475-0195.',
-  body: hero({
+  body: treeHero({
     h1: 'Family-owned insurance agency in Mundelein, IL',
     lead: 'Auto, home, renters and life insurance for Lake County families, from our office at 529 N Lake St. We work in English, Spanish and Turkish, in person, by phone or by text.',
     buttons: quoteBtn() + callBtn(),

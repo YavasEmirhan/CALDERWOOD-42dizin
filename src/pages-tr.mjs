@@ -1,5 +1,5 @@
 import { OFFICE, ICON } from './data.mjs';
-import { hero, section, crumbs, quoteStarter, faq, faqSchema, steps, lawCard, quoteBtn, callBtn, btn, ratingFact } from './lib.mjs';
+import { treeHero, hero, section, crumbs, quoteStarter, faq, faqSchema, steps, lawCard, quoteBtn, callBtn, btn, ratingFact } from './lib.mjs';
 import { localForm } from './pages-es.mjs';
 
 const ALT_HOME = { en: '/', es: '/es', tr: '/tr' };
@@ -14,11 +14,11 @@ const trFaq = [
 ];
 
 const trHome = {
-  path: '/tr', lang: 'tr', alt: ALT_HOME, crumbs: [['Ana sayfa', '/tr']],
+  path: '/tr', lang: 'tr', alt: ALT_HOME, tree: true, crumbs: [['Ana sayfa', '/tr']],
   title: 'Chicago’da Türkçe Sigorta Acentesi | Calderwood Insurance',
   desc: 'Chicago ve çevresinde Türkçe sigorta hizmeti: araç, ev, kiracı, hayat ve iş yeri sigortası. Mundelein ofisi, telefon ve Zoom. (224) 475-0195.',
   schema: [faqSchema(trFaq)],
-  body: hero({
+  body: treeHero({
     h1: 'Chicago ve çevresinde Türkçe sigorta hizmeti',
     lead: 'Calderwood Insurance Agency, Mundelein’deki ofisinden Illinois ve Wisconsin’de araç, ev, kiracı, hayat ve iş yeri sigortası yapıyor. Poliçenin her satırını Türkçe anlatıyoruz; ofiste, telefonda, mesajla ya da Zoom’da.',
     buttons: quoteBtn('tr') + callBtn('tr'), facts: [ratingFact('tr'), `${ICON.shield} Illinois ve Wisconsin’de lisanslı`],

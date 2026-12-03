@@ -69,7 +69,7 @@ export const ICON = {
 const C = (f) => 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(f) + '?width=1600';
 const CP = (f) => 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(f.replace(/ /g, '_'));
 export const CLIENT = {
-  logo: 'https://www.calderwoodagency.com/logo.png',
+  logo: '/assets/brand/logo_h_renkli_crop.svg', logoWhite: '/assets/brand/logo_h_beyaz_crop.svg',
   seyda: 'https://www.calderwoodagency.com/seyda.png',
   casey: 'https://www.calderwoodagency.com/casey.png',
 };
