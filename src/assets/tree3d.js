@@ -53,7 +53,7 @@ function init(stage) {
     for (let k = 0; k < kids; k++) {
       const a = (k / kids) * Math.PI * 2 + rnd() * 1.2;
       const spread = 0.55 + rnd() * 0.35;
-      const nd = dir.clone().multiplyScalar(1 - spread).add(new THREE.Vector3(Math.cos(a) * spread, 0.25 + rnd() * .35, Math.sin(a) * spread * .7)).normalize();
+      const nd = dir.clone().multiplyScalar(1 - spread).add(new THREE.Vector3(Math.cos(a) * spread, 0.5 + rnd() * .4, Math.sin(a) * spread * .7)).normalize();
       branch(end, nd, len * (0.66 + rnd() * .12), radius * 0.62, depth + 1);
     }
   }
@@ -132,7 +132,7 @@ function init(stage) {
     const distH = (size.y / 2) / Math.tan(vfov / 2);
     const hfov = 2 * Math.atan(Math.tan(vfov / 2) * camera.aspect);
     const distW = radiusXZ / Math.tan(hfov / 2);
-    const d = Math.max(distH, distW) * 1.08 + radiusXZ;
+    const d = Math.max(distH, distW) * 1.0 + radiusXZ * 0.45;
     camera.position.set(center.x, center.y + size.y * 0.06, center.z + d);
     camera.lookAt(center);
   }
