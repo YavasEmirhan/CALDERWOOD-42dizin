@@ -26,7 +26,7 @@ const home = {
     lead: 'Auto, home, renters and life insurance for Lake County families, from our office at 529 N Lake St. We work in English, Spanish and Turkish, in person, by phone or by text.',
     buttons: quoteBtn() + callBtn(),
     facts: [ratingFact(), `${ICON.shield} Licensed in Illinois and Wisconsin`, `${ICON.globe} English, Español, Türkçe`],
-    picture: quoteStarter('en'),
+    picture: { lang: 'en', html: quoteStarter('en') },
   })
   + section({ id: 'insurance', head: 'Insurance we write at the Mundelein office', intro: 'Nine kinds of coverage from one local team. Keep home and auto together and you usually pay less than buying them apart.', body: productCards() })
   + section({ id: 'bundle', alt: true, body: `<div class="split"><div><span class="label">Home, auto and the rest in one place</span><h2>One call when your life changes</h2><p class="lead" style="margin-top:24px">New car, new baby, a teenager getting a license, a rental property. We look at all your policies together, so nothing is covered twice and nothing falls through.</p><ul class="ticks"><li>A yearly review of limits and deductibles, before your renewal</li><li>Claims can be started with us in the office</li><li>One contact person who knows your file</li></ul><div class="btn-row">${btn('See home insurance', '/insurance/home', 'secondary')}</div></div><div>${reviewCards(['linda']).replace('class="reviews"', 'class="reviews" style="grid-template-columns:1fr"')}</div></div>` })

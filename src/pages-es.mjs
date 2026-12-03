@@ -35,7 +35,7 @@ const esHome = {
     h1: 'Agencia de seguros en Mundelein, IL. Hablamos español.',
     lead: 'Seguro de auto, casa, inquilinos y vida para familias de Mundelein y el condado de Lake. Le explicamos cada parte de la póliza en español, en la oficina de 529 N Lake St, por teléfono o por texto.',
     buttons: quoteBtn('es') + callBtn('es'), facts: [ratingFact('es'), `${ICON.shield} Licencia en Illinois y Wisconsin`],
-    picture: quoteStarter('es'),
+    picture: { lang: 'es', html: quoteStarter('es') },
   })
   + section({ id: 'seguros', head: 'Seguros que ofrecemos en español', intro: 'Elija una página para ver qué cubre y qué datos le vamos a pedir.', body: `<div class="plist">${[['auto', 'Seguro de auto', 'Responsabilidad civil, choque, cobertura amplia y conductor sin seguro.', '/es/seguro-de-auto-mundelein'], ['home', 'Seguro de casa', 'La casa, sus cosas y su responsabilidad, con los extras que necesita una casa en Illinois.', '/es/seguro-de-casa'], ['renters', 'Seguro de inquilinos', 'Sus pertenencias y su responsabilidad en un apartamento o casa rentada.', '/es/seguro-de-inquilinos']].map(([i, h, p, u]) => `<a class="pcard" href="${u}"><span class="icon">${ICON[i]}</span><h3>${h}</h3><p>${p}</p><span class="go">Ver ${h.toLowerCase()}${ICON.arrow.replace('<svg', '<svg width="16" height="16"')}</span></a>`).join('')}</div>` })
   + section({ id: 'como', alt: true, head: 'Cómo trabajamos con usted', intro: 'Sin formularios interminables. Una persona de la oficina le acompaña.', body: steps('es') })

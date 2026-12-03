@@ -320,14 +320,13 @@ main{padding-top:var(--nav)}
 
 /* hero tree (3D) */
 .hero--tree{position:relative;overflow:hidden}
-.hero--tree .split{grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,4fr);align-items:center;gap:var(--s-5)}
-.hero--tree .hero__text,.hero--tree .qcard{position:relative;z-index:2}
-.tree-stage{position:relative;z-index:1;pointer-events:none;height:min(760px,calc(100svh - var(--nav) - 48px));margin-inline:-45%}
+.hero--tree .split{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:var(--s-6)}
+.hero--tree .hero__text{position:relative;z-index:2}
+.tree-stage{position:relative;z-index:1;pointer-events:none;height:min(720px,calc(100svh - var(--nav) - 64px));min-height:420px}
 .tree-stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s ease}
 .tree-stage.tree--on canvas{opacity:1}
-.tree-stage::before{content:"";position:absolute;inset:18% 20% 6%;background:url(brand/profil_renkli_crop.svg) center/contain no-repeat;opacity:.08}
+.tree-stage::before{content:"";position:absolute;inset:15% 15%;background:url(brand/profil_renkli_crop.svg) center/contain no-repeat;opacity:.12}
 .tree-stage.tree--on::before{display:none}
-.hero--tree .qcard{background:rgba(255,255,255,.94);backdrop-filter:blur(6px)}
 .closing .brand-foot{height:34px;width:auto;margin-bottom:var(--s-5)}
-@media (max-width:1023px){.hero--tree .split{grid-template-columns:1fr}.tree-stage{height:380px;margin:-16px calc(-1 * var(--gut)) -48px}}
-@media (max-width:640px){.tree-stage{height:300px}}
+@media (max-width:1023px){.hero--tree .split{grid-template-columns:1fr}.tree-stage{height:420px;min-height:0}}
+@media (max-width:640px){.tree-stage{height:340px}}

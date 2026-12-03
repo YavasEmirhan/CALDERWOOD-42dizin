@@ -60,8 +60,8 @@ export function hero({ crumbs: cr = '', h1, lead, buttons = '', facts = [], pict
 export function treeHero({ h1, lead, buttons = '', facts = [], picture = '' }) {
   return `<section class="hero hero--tree"><div class="wrap"><div class="split">
   <div class="hero__text" data-enter><h1>${h1}</h1><p class="lead">${lead}</p>${buttons ? `<div class="btn-row">${buttons}</div>` : ''}${facts.length ? `<ul class="facts">${facts.map(f => `<li>${f}</li>`).join('')}</ul>` : ''}</div>
-  <div class="tree-stage" data-tree aria-hidden="true"><canvas></canvas></div>
-  <div data-enter>${picture}</div></div></div></section>`;
+  <div class="tree-stage" data-tree aria-hidden="true"><canvas></canvas></div></div></div></section>
+  ${picture ? `<section class="section section--alt" id="quote-start"><div class="wrap"><div class="split"><div><h2>${({ en: 'Prices for your car, home or apartment', es: 'Precios para su auto, casa o apartamento', tr: 'Aracınız, eviniz veya daireniz için fiyat' })[picture.lang]}</h2><p class="lead" style="margin-top:24px">${({ en: 'Pick what you want covered and your ZIP code. A licensed agent from the Mundelein office calls or texts you back with prices.', es: 'Elija qué quiere asegurar y su código postal. Un agente con licencia de la oficina de Mundelein le llama o le manda texto con precios.', tr: 'Neyi sigortalatmak istediğinizi ve ZIP kodunuzu seçin. Mundelein ofisinden lisanslı bir acente sizi arar ya da fiyatlarla mesaj atar.' })[picture.lang]}</p></div><div>${picture.html}</div></div></div></section>` : ''}`;
 }
 
 export const section = ({ id = '', alt = false, navy = false, head = '', intro = '', body = '' }) =>

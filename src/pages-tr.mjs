@@ -22,7 +22,7 @@ const trHome = {
     h1: 'Chicago ve çevresinde Türkçe sigorta hizmeti',
     lead: 'Calderwood Insurance Agency, Mundelein’deki ofisinden Illinois ve Wisconsin’de araç, ev, kiracı, hayat ve iş yeri sigortası yapıyor. Poliçenin her satırını Türkçe anlatıyoruz; ofiste, telefonda, mesajla ya da Zoom’da.',
     buttons: quoteBtn('tr') + callBtn('tr'), facts: [ratingFact('tr'), `${ICON.shield} Illinois ve Wisconsin’de lisanslı`],
-    picture: quoteStarter('tr'),
+    picture: { lang: 'tr', html: quoteStarter('tr') },
   })
   + section({ id: 'sigortalar', head: 'Türkçe hizmet verdiğimiz sigortalar', intro: 'ABD’de sigorta sistemi Türkiye’dekinden farklı işliyor. Neyin zorunlu, neyin isteğe bağlı olduğunu baştan anlatıyoruz.', body: `<ul class="rows">${[
     ['Araç sigortası', 'Illinois’de her araç için zorunlu. Asgari teminat 25/50/20 sorumluluk ve sigortasız sürücü teminatı. Kendi aracınızın hasarı için kasko benzeri “collision” ve “comprehensive” eklenir.'],

@@ -63,8 +63,8 @@ function init(stage) {
   const s = new THREE.Shape();
   s.moveTo(0, 0); s.bezierCurveTo(0.16, 0.12, 0.2, 0.42, 0.02, 0.72); s.bezierCurveTo(-0.14, 0.44, -0.1, 0.16, 0, 0);
   const leafGeo = new THREE.ShapeGeometry(s, 6);
-  const gold = new THREE.MeshStandardMaterial({ color: 0xab8c35, roughness: 0.42, metalness: 0.35, side: THREE.DoubleSide });
-  const navy = new THREE.MeshStandardMaterial({ color: 0x24426e, roughness: 0.55, metalness: 0.1, side: THREE.DoubleSide });
+  const gold = new THREE.MeshStandardMaterial({ color: 0xab8c35, emissive: 0x3a2c08, roughness: 0.5, metalness: 0.15, side: THREE.DoubleSide });
+  const navy = new THREE.MeshStandardMaterial({ color: 0x2c4c7a, roughness: 0.6, metalness: 0.05, side: THREE.DoubleSide });
   const PER = 6;
   const total = tips.length * PER;
   const leavesG = new THREE.InstancedMesh(leafGeo, gold, total);
@@ -74,9 +74,9 @@ function init(stage) {
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), sc = new THREE.Vector3(), p = new THREE.Vector3();
   let gi = 0, ni = 0;
   for (const t of tips) for (let k = 0; k < PER; k++) {
-    const isNavy = rnd() < 0.22;
+    const isNavy = rnd() < 0.15;
     const off = new THREE.Vector3((rnd() - .5) * .9, (rnd() - .3) * .7, (rnd() - .5) * .9);
-    leafData.push({ mesh: isNavy ? leavesN : leavesG, i: isNavy ? ni++ : gi++, pos: t.pos.clone().add(off), rot: new THREE.Euler(rnd() * 6.28, rnd() * 6.28, rnd() * 6.28), size: 0.55 + rnd() * 0.6, phase: rnd() * 6.28, h: t.pos.y });
+    leafData.push({ mesh: isNavy ? leavesN : leavesG, i: isNavy ? ni++ : gi++, pos: t.pos.clone().add(off), rot: new THREE.Euler(rnd() * 6.28, rnd() * 6.28, rnd() * 6.28), size: 0.4 + rnd() * 0.45, phase: rnd() * 6.28, h: t.pos.y });
   }
   leavesG.count = gi; leavesN.count = ni;
 
@@ -120,9 +120,25 @@ function init(stage) {
     renderer.render(scene, camera);
   }
 
+  // frame the whole tree, leaves included
+  const box = new THREE.Box3();
+  box.expandByPoint(new THREE.Vector3(0, -2.2, 0));
+  for (const l of leafData) box.expandByPoint(l.pos);
+  box.expandByScalar(0.6);
+  const center = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3());
+  const radiusXZ = Math.max(size.x, size.z) / 2;
+  function frame() {
+    const vfov = THREE.MathUtils.degToRad(camera.fov);
+    const distH = (size.y / 2) / Math.tan(vfov / 2);
+    const hfov = 2 * Math.atan(Math.tan(vfov / 2) * camera.aspect);
+    const distW = radiusXZ / Math.tan(hfov / 2);
+    const d = Math.max(distH, distW) * 1.08 + radiusXZ;
+    camera.position.set(center.x, center.y + size.y * 0.06, center.z + d);
+    camera.lookAt(center);
+  }
   function resize() {
     const w = stage.clientWidth, h = stage.clientHeight;
-    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); frame();
     if (reduce || !running) update(performance.now());
   }
   let running = false, visible = true, raf = 0;
