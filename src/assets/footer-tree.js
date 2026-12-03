@@ -1,165 +1,184 @@
-// Footer tree: a 3D tree with a wide root system in the Calderwood colours.
-// Branches and roots grow once when the footer comes into view, then the tree sways very slightly.
-// Static under prefers-reduced-motion; renders only while visible.
+// Footer tree: the canopy sits in the top band of the footer; the root system spreads behind the whole footer.
+// Brand colours: cream wood, gold roots and leaves on the navy footer. Roots and crown sway slightly (vertex shader).
+// Grows once when the footer comes into view; static under prefers-reduced-motion; renders only while visible.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
 const stage = document.querySelector('[data-footer-tree]');
 if (stage) {
-  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); try { init(stage); } catch (_) { stage.classList.add('ftree--off'); } } }, { rootMargin: '300px' });
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); try { init(stage); } catch (_) { stage.classList.add('ftree--off'); } } }, { rootMargin: '400px' });
   io.observe(stage);
 }
 
 function init(stage) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const footer = stage.parentElement;
   const canvas = stage.querySelector('canvas');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 200);
+  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, -50, 50);
+  camera.position.set(0, 0, 10);
+  scene.add(new THREE.HemisphereLight(0xfff3d6, 0x0b1626, 1.5));
+  const key = new THREE.DirectionalLight(0xffe2a8, 2.4); key.position.set(4, 6, 8); scene.add(key);
+  const fill = new THREE.DirectionalLight(0x7f97bf, 0.6); fill.position.set(-5, -4, 5); scene.add(fill);
 
-  scene.add(new THREE.HemisphereLight(0xfff3d6, 0x0d1a2e, 1.4));
-  const key = new THREE.DirectionalLight(0xffe2a8, 2.2); key.position.set(5, 9, 7); scene.add(key);
-  const fill = new THREE.DirectionalLight(0x8fa8cc, 0.7); fill.position.set(-6, -2, 4); scene.add(fill);
-
-  let seed = 11;
-  const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
-
-  // collect tubes into one merged geometry per material; aG = growth order (0..1)
-  const parts = { wood: [], root: [] };
-  const MAXB = 6, MAXR = 7;
-  function tube(kind, start, dir, len, radius, depth, maxDepth, wobble) {
-    const end = start.clone().add(dir.clone().multiplyScalar(len));
-    const bend = new THREE.Vector3((rnd() - .5) * wobble, (rnd() - .5) * wobble * .6, (rnd() - .5) * wobble).multiplyScalar(len);
-    const curve = new THREE.CatmullRomCurve3([start, start.clone().lerp(end, .5).add(bend), end]);
-    const TS = 10, RS = 6;
-    const g = new THREE.TubeGeometry(curve, TS, radius, RS, false);
-    const pos = g.attributes.position, n = pos.count, aG = new Float32Array(n);
-    for (let i = 0; i <= TS; i++) {
-      const t = i / TS, c = curve.getPoint(t), k = 1 - t * 0.5;
-      for (let j = 0; j <= RS; j++) {
-        const v = i * (RS + 1) + j;
-        const p = new THREE.Vector3().fromBufferAttribute(pos, v).sub(c).multiplyScalar(k).add(c);
-        pos.setXYZ(v, p.x, p.y, p.z);
-        aG[v] = (depth + t) / (maxDepth + 1);
-      }
-    }
-    g.setAttribute('aG', new THREE.BufferAttribute(aG, 1));
-    parts[kind].push(g);
-    return { end, mid: curve.getPoint(.5) };
-  }
-
-  const tips = [];
-  function branch(start, dir, len, r, d) {
-    const { end, mid } = tube('wood', start, dir, len, r, d, MAXB, .35);
-    if (d >= MAXB - 1) { tips.push(end, mid); return; }
-    if (d >= 3) tips.push(mid);
-    const kids = d < 1 ? 3 : 2 + (rnd() > .5 ? 1 : 0);
-    for (let k = 0; k < kids; k++) {
-      const a = (k / kids) * Math.PI * 2 + rnd() * 1.1, s = .5 + rnd() * .3;
-      const nd = dir.clone().multiplyScalar(1 - s).add(new THREE.Vector3(Math.cos(a) * s, .5 + rnd() * .4, Math.sin(a) * s * .6)).normalize();
-      branch(end, nd, len * (.68 + rnd() * .1), r * .62, d + 1);
-    }
-  }
-  function root(start, dir, len, r, d) {
-    const { end } = tube('root', start, dir, len, r, d, MAXR, .5);
-    if (d >= MAXR) return;
-    const kids = d < 2 ? 2 : (rnd() > .35 ? 2 : 1);
-    for (let k = 0; k < kids; k++) {
-      const side = k === 0 ? -1 : 1;
-      const nd = new THREE.Vector3(dir.x + side * (.25 + rnd() * .35), dir.y - .1 - rnd() * .25, dir.z + (rnd() - .5) * .5).normalize();
-      root(end, nd, len * (.7 + rnd() * .12), r * .66, d + 1);
-    }
-  }
-  const GROUND = -2.2;
-  branch(new THREE.Vector3(0, GROUND, 0), new THREE.Vector3(0, 1, 0), 2.7, .28, 0);
-  const ROOTS = 9;
-  for (let i = 0; i < ROOTS; i++) {
-    const a = (i / ROOTS) * Math.PI * 2 + rnd() * .4;
-    const dir = new THREE.Vector3(Math.cos(a) * 1.3, -.35 - rnd() * .3, Math.sin(a) * .6).normalize();
-    root(new THREE.Vector3(Math.cos(a) * .12, GROUND + .05, Math.sin(a) * .08), dir, 1.15 + rnd() * .4, .14, 0);
-  }
-
-  function merge(list) {
-    let vCount = 0, iCount = 0;
-    for (const g of list) { vCount += g.attributes.position.count; iCount += g.index.count; }
-    const P = new Float32Array(vCount * 3), N = new Float32Array(vCount * 3), G = new Float32Array(vCount), I = new Uint32Array(iCount);
-    let vo = 0, io = 0;
-    for (const g of list) {
-      P.set(g.attributes.position.array, vo * 3); N.set(g.attributes.normal.array, vo * 3); G.set(g.attributes.aG.array, vo);
-      const idx = g.index.array; for (let k = 0; k < idx.length; k++) I[io + k] = idx[k] + vo;
-      vo += g.attributes.position.count; io += idx.length; g.dispose();
-    }
-    const m = new THREE.BufferGeometry();
-    m.setAttribute('position', new THREE.BufferAttribute(P, 3)); m.setAttribute('normal', new THREE.BufferAttribute(N, 3)); m.setAttribute('aG', new THREE.BufferAttribute(G, 1));
-    m.setIndex(new THREE.BufferAttribute(I, 1));
-    return m;
-  }
-  const uGrow = { value: reduce ? 1.01 : 0 };
-  const growMat = (color, rough) => {
-    const mat = new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: .08 });
+  const uGrow = { value: reduce ? 2 : 0 };
+  const uTime = { value: 0 };
+  const uSway = { value: reduce ? 0 : 1 };
+  function growMat(color, opts = {}) {
+    const mat = new THREE.MeshStandardMaterial({ color, roughness: opts.rough ?? .65, metalness: .08, transparent: !!opts.opacity, opacity: opts.opacity ?? 1, depthWrite: !opts.opacity });
     mat.onBeforeCompile = (sh) => {
-      sh.uniforms.uGrow = uGrow;
-      sh.vertexShader = 'attribute float aG; varying float vG;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvG = aG;');
+      Object.assign(sh.uniforms, { uGrow, uTime, uSway });
+      sh.vertexShader = 'attribute float aG; varying float vG; uniform float uTime; uniform float uSway;\n' + sh.vertexShader.replace('#include <begin_vertex>',
+        `#include <begin_vertex>
+        vG = aG;
+        float amp = uSway * ${opts.amp ?? '0.05'} * aG;
+        transformed.x += sin(uTime * 0.7 + position.y * 0.9 + aG * 5.0) * amp;
+        transformed.y += cos(uTime * 0.55 + position.x * 0.8) * amp * 0.35;`);
       sh.fragmentShader = 'uniform float uGrow; varying float vG;\n' + sh.fragmentShader.replace('void main() {', 'void main() {\nif (vG > uGrow) discard;');
     };
     return mat;
-  };
-  const tree = new THREE.Group(); scene.add(tree);
-  const crown = new THREE.Group(); tree.add(crown);
-  crown.add(new THREE.Mesh(merge(parts.wood), growMat(0xe6dcc3, .7)));
-  tree.add(new THREE.Mesh(merge(parts.root), growMat(0xc8ab62, .6)));
-
-  // ground line
-  const line = new THREE.Mesh(new THREE.PlaneGeometry(40, .018), new THREE.MeshBasicMaterial({ color: 0xab8c35, transparent: true, opacity: .55 }));
-  line.position.set(0, GROUND + .02, 1.2); scene.add(line);
-
-  // leaves
-  const s = new THREE.Shape();
-  s.moveTo(0, 0); s.bezierCurveTo(.16, .12, .2, .42, .02, .72); s.bezierCurveTo(-.14, .44, -.1, .16, 0, 0);
-  const leafGeo = new THREE.ShapeGeometry(s, 5);
-  const leafMat = new THREE.MeshStandardMaterial({ color: 0xab8c35, emissive: 0x2a2006, roughness: .45, metalness: .25, side: THREE.DoubleSide });
-  const leafMat2 = new THREE.MeshStandardMaterial({ color: 0xd8c27e, roughness: .5, metalness: .1, side: THREE.DoubleSide });
-  const PER = 8, L = [];
-  for (const t of tips) for (let k = 0; k < PER; k++) L.push({ light: rnd() < .3, pos: t.clone().add(new THREE.Vector3((rnd() - .5) * .8, (rnd() - .3) * .6, (rnd() - .5) * .8)), rot: new THREE.Euler(rnd() * 6.3, rnd() * 6.3, rnd() * 6.3), size: .45 + rnd() * .5, ph: rnd() * 6.3 });
-  const A = new THREE.InstancedMesh(leafGeo, leafMat, L.length), B = new THREE.InstancedMesh(leafGeo, leafMat2, L.length);
-  let ai = 0, bi = 0; for (const l of L) { l.mesh = l.light ? B : A; l.i = l.light ? bi++ : ai++; }
-  A.count = ai; B.count = bi; A.frustumCulled = false; B.frustumCulled = false; crown.add(A, B);
-
-  // frame tree + roots
-  const box = new THREE.Box3().setFromObject(tree); for (const l of L) box.expandByPoint(l.pos); box.expandByScalar(.4);
-  const ctr = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3());
-  function frame() {
-    const vf = THREE.MathUtils.degToRad(camera.fov), hf = 2 * Math.atan(Math.tan(vf / 2) * camera.aspect);
-    const d = Math.max((size.y / 2) / Math.tan(vf / 2), (size.x / 2) / Math.tan(hf / 2)) + size.z / 2;
-    camera.position.set(ctr.x, ctr.y + size.y * .04, ctr.z + d); camera.lookAt(ctr);
   }
 
-  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), sc = new THREE.Vector3();
+  let group = null, leaves = [], L = [], seed = 23;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+  function build(W, H) {
+    if (group) { scene.remove(group); group.traverse(o => o.geometry?.dispose?.()); }
+    seed = 23; group = new THREE.Group(); scene.add(group);
+    const top = H / 2, left = -W / 2, right = W / 2, bottom = -H / 2;
+    const pad = parseFloat(getComputedStyle(footer).paddingTop) || 400;
+    const band = Math.min(pad / 100 - .2, H * 0.45);   // canopy band = footer's top padding (1 unit = 100px)
+    const G = top - band;                    // ground line
+    const parts = { wood: [], root: [] };
+
+    function tube(kind, start, end, radius, g0, g1, wobble, TS = 8, RS = 6) {
+      const len = start.distanceTo(end);
+      const bend = new THREE.Vector3((rnd() - .5) * wobble, (rnd() - .5) * wobble, (rnd() - .5) * wobble * .4).multiplyScalar(len);
+      const curve = new THREE.CatmullRomCurve3([start, start.clone().lerp(end, .5).add(bend), end]);
+      const geo = new THREE.TubeGeometry(curve, TS, radius, RS, false);
+      const pos = geo.attributes.position, aG = new Float32Array(pos.count);
+      for (let i = 0; i <= TS; i++) {
+        const t = i / TS, c = curve.getPoint(t), k = 1 - t * .45;
+        for (let j = 0; j <= RS; j++) { const v = i * (RS + 1) + j; const p = new THREE.Vector3().fromBufferAttribute(pos, v).sub(c).multiplyScalar(k).add(c); pos.setXYZ(v, p.x, p.y, p.z); aG[v] = g0 + (g1 - g0) * t; }
+      }
+      geo.setAttribute('aG', new THREE.BufferAttribute(aG, 1));
+      parts[kind].push(geo);
+      return curve;
+    }
+
+    // crown
+    const tips = [];
+    const crownH = band * .66;
+    function branch(start, dir, len, r, d, g) {
+      const end = start.clone().add(dir.clone().multiplyScalar(len));
+      const c = tube('wood', start, end, r, g, g + .12, .3);
+      if (d >= 5) { tips.push(end, c.getPoint(.5)); return; }
+      if (d >= 3) tips.push(c.getPoint(.5));
+      const kids = d < 1 ? 3 : 2 + (rnd() > .5 ? 1 : 0);
+      for (let k = 0; k < kids; k++) {
+        const a = (k / kids) * Math.PI * 2 + rnd(), s = .45 + rnd() * .3;
+        const nd = dir.clone().multiplyScalar(1 - s).add(new THREE.Vector3(Math.cos(a) * s * 1.2, .55 + rnd() * .35, Math.sin(a) * s * .4)).normalize();
+        branch(end, nd, len * (.7 + rnd() * .08), r * .62, d + 1, g + .12);
+      }
+    }
+    branch(new THREE.Vector3(0, G, 0), new THREE.Vector3(0, 1, 0), crownH * .3, .2, 0, 0);
+
+    // roots: fan out from the trunk base to every edge of the footer
+    const ROOTS = Math.max(14, Math.round(W * 1.3 + H * .5));
+    const MAXD = 7;
+    function root(start, dir, len, r, d, g) {
+      const end = start.clone().add(dir.clone().multiplyScalar(len));
+      end.x = Math.max(left - .4, Math.min(right + .4, end.x)); end.y = Math.max(bottom - .4, end.y);
+      tube('root', start, end, r, g, g + 1 / MAXD, .45, 6, 5);
+      if (d >= MAXD) return;
+      // fine rootlets along the way for detail
+      if (d >= 2 && rnd() < .55) {
+        const a = Math.atan2(dir.y, dir.x) + (rnd() < .5 ? -1 : 1) * (.9 + rnd() * .5);
+        const rd = new THREE.Vector3(Math.cos(a), Math.min(Math.sin(a), -.1), 0).normalize();
+        const s = start.clone().lerp(end, .3 + rnd() * .4);
+        tube('root', s, s.clone().add(rd.multiplyScalar(len * (.25 + rnd() * .2))), Math.max(r * .35, .004), g + .5 / MAXD, g + 1.2 / MAXD, .6, 4, 4);
+      }
+      const kids = d < 2 ? 2 : (rnd() > .3 ? 2 : 1);
+      for (let k = 0; k < kids; k++) {
+        const ang = Math.atan2(dir.y, dir.x) + (k === 0 ? -1 : 1) * (.25 + rnd() * .45);
+        const nd = new THREE.Vector3(Math.cos(ang), Math.sin(ang) - .12, (rnd() - .5) * .3);
+        if (nd.y > -.05) nd.y = -.05 - rnd() * .1;
+        root(end, nd.normalize(), len * (.72 + rnd() * .1), Math.max(r * .68, .005), d + 1, g + 1 / MAXD);
+      }
+    }
+    for (let i = 0; i < ROOTS; i++) {
+      const f = (i + .5) / ROOTS;
+      const ang = -Math.PI * (.03 + .94 * f) + (rnd() - .5) * .12;   // right edge → straight down → left edge
+      const dir = new THREE.Vector3(Math.cos(ang), Math.sin(ang), (rnd() - .5) * .2).normalize();
+      const tx = dir.x !== 0 ? Math.abs((dir.x > 0 ? right : left) / dir.x) : Infinity;
+      const ty = Math.abs((bottom - G) / dir.y);
+      const reach = Math.min(tx, ty);
+      root(new THREE.Vector3(dir.x * .15, G - .05, 0), dir, reach * .3, .085, 0, 0);
+    }
+
+    function merge(list) {
+      let vc = 0, ic = 0; for (const g of list) { vc += g.attributes.position.count; ic += g.index.count; }
+      const P = new Float32Array(vc * 3), N = new Float32Array(vc * 3), A = new Float32Array(vc), I = new Uint32Array(ic);
+      let vo = 0, io = 0;
+      for (const g of list) { P.set(g.attributes.position.array, vo * 3); N.set(g.attributes.normal.array, vo * 3); A.set(g.attributes.aG.array, vo); const idx = g.index.array; for (let k = 0; k < idx.length; k++) I[io + k] = idx[k] + vo; vo += g.attributes.position.count; io += idx.length; g.dispose(); }
+      const m = new THREE.BufferGeometry(); m.setAttribute('position', new THREE.BufferAttribute(P, 3)); m.setAttribute('normal', new THREE.BufferAttribute(N, 3)); m.setAttribute('aG', new THREE.BufferAttribute(A, 1)); m.setIndex(new THREE.BufferAttribute(I, 1));
+      return m;
+    }
+    group.add(new THREE.Mesh(merge(parts.wood), growMat(0xe6dcc3, { amp: '0.035' })));
+    group.add(new THREE.Mesh(merge(parts.root), growMat(0xab8c35, { amp: '0.06', opacity: .42, rough: .55 })));
+
+    const line = new THREE.Mesh(new THREE.PlaneGeometry(W, .012), new THREE.MeshBasicMaterial({ color: 0xab8c35, transparent: true, opacity: .6 }));
+    line.position.set(0, G, 2); group.add(line);
+
+    // leaves
+    const s = new THREE.Shape();
+    s.moveTo(0, 0); s.bezierCurveTo(.16, .12, .2, .42, .02, .72); s.bezierCurveTo(-.14, .44, -.1, .16, 0, 0);
+    const lg = new THREE.ShapeGeometry(s, 5);
+    const A = new THREE.InstancedMesh(lg, new THREE.MeshStandardMaterial({ color: 0xab8c35, emissive: 0x2a2006, roughness: .45, metalness: .25, side: THREE.DoubleSide }), tips.length * 7);
+    const B = new THREE.InstancedMesh(lg, new THREE.MeshStandardMaterial({ color: 0xd8c27e, roughness: .5, metalness: .1, side: THREE.DoubleSide }), tips.length * 7);
+    A.frustumCulled = B.frustumCulled = false;
+    L = []; let ai = 0, bi = 0;
+    for (const t of tips) for (let k = 0; k < 7; k++) { const light = rnd() < .3; L.push({ mesh: light ? B : A, i: light ? bi++ : ai++, pos: t.clone().add(new THREE.Vector3((rnd() - .5) * .7, (rnd() - .3) * .5, (rnd() - .5) * .5)), rot: new THREE.Euler(rnd() * 6.3, rnd() * 6.3, rnd() * 6.3), size: (.3 + rnd() * .35) * Math.min(1, band / 3.6), ph: rnd() * 6.3 }); }
+    A.count = ai; B.count = bi; group.add(A, B); leaves = [A, B];
+  }
+
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), sc = new THREE.Vector3(), p = new THREE.Vector3();
   const ease = (x) => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 3);
-  const t0 = performance.now();
+  let t0 = 0;
   function update(now) {
-    const t = now / 1000, g = reduce ? 1 : Math.min((now - t0) / 2400, 1);
-    uGrow.value = reduce ? 1.01 : ease(g) * 1.02;
-    const sway = reduce ? 0 : Math.sin(t * .55) * .012;
-    crown.rotation.set(0, 0, sway); crown.position.x = sway * 1.5;
-    tree.rotation.y = .5 + (reduce ? 0 : Math.sin(t * .18) * .06);
+    if (!t0) t0 = now;
+    const t = now / 1000, g = reduce ? 1 : Math.min((now - t0) / 3200, 1);
+    uTime.value = t;
+    uGrow.value = reduce ? 2 : ease(g) * 1.05;
     for (const l of L) {
-      const local = ease(g * 1.7 - .6 - (l.pos.y + 2) / 14);
+      const local = ease(g * 1.6 - .55);
       const w = reduce ? 0 : Math.sin(t * 1.1 + l.ph) * .05;
       e.set(l.rot.x + w, l.rot.y, l.rot.z + w * .5); q.setFromEuler(e); sc.setScalar(l.size * local);
-      m4.compose(l.pos, q, sc); l.mesh.setMatrixAt(l.i, m4);
+      p.copy(l.pos); if (!reduce) p.x += Math.sin(t * .7 + l.pos.y * .9) * .03;
+      m4.compose(p, q, sc); l.mesh.setMatrixAt(l.i, m4);
     }
-    A.instanceMatrix.needsUpdate = true; B.instanceMatrix.needsUpdate = true;
+    for (const m of leaves) m.instanceMatrix.needsUpdate = true;
     renderer.render(scene, camera);
   }
-  function resize() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); frame(); update(performance.now()); }
+
+  let lastW = 0, lastH = 0, timer = 0;
+  function resize() {
+    const w = footer.clientWidth, h = footer.clientHeight;
+    renderer.setSize(w, h, false);
+    const W = w / 100, H = h / 100;
+    Object.assign(camera, { left: -W / 2, right: W / 2, top: H / 2, bottom: -H / 2 }); camera.updateProjectionMatrix();
+    if (Math.abs(w - lastW) > 40 || Math.abs(h - lastH) > 60) { clearTimeout(timer); timer = setTimeout(() => { build(W, H); lastW = w; lastH = h; update(performance.now()); }, 200); }
+    update(performance.now());
+  }
   let raf = 0, run = false, vis = true;
   const loop = (now) => { update(now); raf = requestAnimationFrame(loop); };
   const start = () => { if (!run && vis && !document.hidden && !reduce) { run = true; raf = requestAnimationFrame(loop); } };
   const stop = () => { run = false; cancelAnimationFrame(raf); };
-  new ResizeObserver(resize).observe(stage);
-  new IntersectionObserver(([en]) => { vis = en.isIntersecting; vis ? start() : stop(); }).observe(stage);
+  build(footer.clientWidth / 100, footer.clientHeight / 100); lastW = footer.clientWidth; lastH = footer.clientHeight;
+  new ResizeObserver(resize).observe(footer);
+  new IntersectionObserver(([en]) => { vis = en.isIntersecting; vis ? start() : stop(); }).observe(footer);
   document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
   resize(); start();
   stage.classList.add('ftree--on');
