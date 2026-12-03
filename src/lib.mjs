@@ -199,7 +199,8 @@ function footer(page) {
   const colB = isEn ? [['Mundelein & nearby towns', '/areas'], ['Chicago', '/insurance-agent-chicago'], ['Illinois', '/insurance-agency-illinois'], ['Reviews', '/reviews'], ['About us', '/about'], ['Blog', '/blog'], ['Contact', '/contact'], ['Español', '/es'], ['Türkçe', '/tr']].map(([l, p]) => `<li><a href="${p}">${l}</a></li>`).join('')
     : [['Auto insurance', '/insurance/auto'], ['Home insurance', '/insurance/home'], ['Reviews', '/reviews'], ['About us', '/about'], ['Contact', '/contact']].map(([l, p]) => `<li><a href="${p}" lang="en">${l}</a></li>`).join('');
   return `<footer class="closing" id="contact-footer"><div class="wrap">
-  <img class="brand-foot" src="${CLIENT.logoWhite}" alt="Calderwood" width="260" height="34"><div class="close-row"><div><h2>${L.closeH}</h2><p>${L.closeP}</p></div><div class="btn-row">${btn(L.quote, QUOTE_PATH[page.lang], 'light')}<a class="btn btn--secondary" style="color:#fff;border-color:#fff" href="sms:${OFFICE.sms}">${L.text} ${OFFICE.phone}</a></div></div>
+  <div class="foot-top"><div><img class="brand-foot" src="${CLIENT.logoWhite}" alt="Calderwood" width="260" height="34"><div class="close-row"><div><h2>${L.closeH}</h2><p>${L.closeP}</p></div><div class="btn-row">${btn(L.quote, QUOTE_PATH[page.lang], 'light')}<a class="btn btn--secondary" style="color:#fff;border-color:#fff" href="sms:${OFFICE.sms}">${L.text} ${OFFICE.phone}</a></div></div></div>
+  <div class="tree3 tree3--foot" data-tree-logo data-palette="light" aria-hidden="true"><canvas></canvas></div></div>
   <div class="visit">
     <div><h3>${L.visitH}</h3><p class="addr">${OFFICE.street}<br>${OFFICE.city}, ${OFFICE.region} ${OFFICE.zip}</p><a href="${OFFICE.maps}">${L.directions}</a>
     <h3 style="margin-top:32px">${L.hoursH}</h3><dl class="hours" data-tz="America/Chicago">${L.days.map(([d, h, k]) => `<dt data-days="${k}">${d}</dt><dd>${h}</dd>`).join('')}</dl>
@@ -229,13 +230,15 @@ ${page.noindex ? '<meta name="robots" content="noindex">' : ''}
 <meta property="og:type" content="${page.ogType || 'website'}"><meta property="og:title" content="${esc(page.title)}"><meta property="og:description" content="${esc(page.desc)}"><meta property="og:url" content="${url}"><meta property="og:locale" content="${{ en: 'en_US', es: 'es_US', tr: 'tr_TR' }[page.lang]}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F7F5EF">
-<link rel="icon" href="/assets/brand/profil_bg_renkli.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/brand/tree-icon.svg" type="image/svg+xml">
+<script>try{if(!sessionStorage.getItem("cw-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){sessionStorage.setItem("cw-intro","1");document.documentElement.classList.add("has-intro")}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=${BUILD}">
 ${schemas.map(s => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n')}
 </head>
 <body>
+<div class="intro" aria-hidden="true"><div class="intro__stage" data-tree-logo data-eager data-palette="site"><img class="intro__mark" src="/assets/brand/tree-mark.svg" alt="" width="180" height="166"><canvas></canvas></div></div>
 ${header(page)}
 <main id="top">
 ${page.body}
@@ -243,7 +246,8 @@ ${page.noMap ? '' : mapSection(page)}
 </main>
 ${footer(page)}
 <script src="/assets/site.js?v=${BUILD}"></script>
-<script src="/assets/map.js?v=${BUILD}" defer></script>${page.tree ? '\n<script type="module" src="/assets/tree3d.js?v=${BUILD}"></script>' : ''}
+<script src="/assets/map.js?v=${BUILD}" defer></script>
+<script type="module" src="/assets/tree-logo.js?v=${BUILD}"></script>${page.tree ? '\n<script type="module" src="/assets/tree3d.js?v=${BUILD}"></script>' : ''}
 </body>
 </html>`;
 }

@@ -103,8 +103,10 @@ function meshPiece(loops, R, ridgeSmooth) {
 }
 
 const pieces = [];
+const svgPaths = {};
 for (const [src, color] of [[BLUE, 'blue'], [ORANGE, 'orange']]) {
   const loops = parse(src).map(smooth);
+  svgPaths[color] = loops.map(l => 'M' + l.filter((_, i) => i % 3 === 0).map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L') + 'Z').join('');
   const outers = loops.filter(l => !loops.some(o => o !== l && inside(l[0], o)));
   for (const o of outers) {
     const holes = loops.filter(l => l !== o && inside(l[0], o));
@@ -133,3 +135,9 @@ const file = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../a
 fs.writeFileSync(file, out);
 console.log(pieces.map(p => `${p.color} ${p.kind} v${p.verts.length / 3} t${p.idx.length / 3}`).join('\n'));
 console.log('total', nv, 'verts', ni / 3, 'tris', (out.length / 1024).toFixed(0) + ' KB');
+
+// flat versions of the same outline: tab icon (on a paper tile) and a plain mark (shown while the 3D model loads)
+const brand = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../assets/brand');
+const art = `<path fill="#1B3357" fill-rule="evenodd" d="${svgPaths.blue}"/><path fill="#AB8C35" d="${svgPaths.orange}"/>`;
+fs.writeFileSync(path.join(brand, 'tree-icon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" rx="40" fill="#F7F5EF"/><g transform="translate(100 100) scale(.98) translate(-95 -84)">${art}</g></svg>`);
+fs.writeFileSync(path.join(brand, 'tree-mark.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="5 0 180 166">${art}</svg>`);

@@ -1,23 +1,36 @@
-// The Calderwood logo tree as a 3D sculpture.
+// The Calderwood tree as a 3D sculpture (footer and opening screen).
 // The mesh (tree-logo.bin, built by src/tools/make-tree.mjs) is the logo outline inflated into rounded branches and
 // almond leaves; from the front it reads as the logo, turning it shows real depth: leaves float in front of and behind
-// the branches. Lacquered branches, satin metal leaves, studio reflections, soft shadows on the floor.
+// the branches. Lacquered branches, satin metal leaves, studio reflections, soft shadows.
 // Calm motion: a slow swing that follows the pointer a little. Static under prefers-reduced-motion.
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-
+// three.js and the mesh are only downloaded when a tree is about to be shown.
+const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js';
 const PALETTES = {
-  original: { blue: 0x07357c, orange: 0xe07a12 },   // sampled from the logo on calderwoodagency.com
-  site: { blue: 0x1b3357, orange: 0xab8c35 }         // navy and gold from the brand guide
+  site: { blue: 0x1b3357, orange: 0xab8c35 },       // navy and gold from the brand guide (light backgrounds)
+  light: { blue: 0xe9e2d0, orange: 0xb8963a },      // ivory and gold (navy backgrounds, like the white logo)
+  original: { blue: 0x07357c, orange: 0xe07a12 }    // the old logo colors
 };
 const S = 0.02; // world units per logo pixel
+let assets;
+const load = () => assets || (assets = Promise.all([import(THREE_URL), fetch(new URL('./tree-logo.bin', import.meta.url)).then(r => { if (!r.ok) throw new Error('mesh'); return r.arrayBuffer(); })]));
 
-for (const stage of document.querySelectorAll('[data-tree-logo]')) {
-  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); init(stage).catch(() => stage.classList.add('tree3--off')); } }, { rootMargin: '300px' });
+const root = document.documentElement;
+const intro = document.querySelector('.intro');
+if (intro && root.classList.contains('has-intro')) {
+  // opening screen: flat mark first, 3D tree as soon as it is ready, then the page
+  let done = false;
+  const close = () => { if (done) return; done = true; intro.classList.add('intro--out'); setTimeout(() => { intro.remove(); root.classList.remove('has-intro'); }, 700); };
+  const cap = setTimeout(close, 2200);
+  intro.addEventListener('click', close);
+  init(intro.querySelector('[data-tree-logo]')).then(() => { if (done) return; clearTimeout(cap); intro.classList.add('intro--3d'); setTimeout(close, 1900); }).catch(close);
+}
+for (const stage of document.querySelectorAll('[data-tree-logo]:not([data-eager])')) {
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); init(stage).catch(() => stage.classList.add('tree3--off')); } }, { rootMargin: '400px' });
   io.observe(stage);
 }
 
 async function init(stage) {
-  const buf = await (await fetch(new URL('./tree-logo.bin', import.meta.url))).arrayBuffer();
+  const [THREE, buf] = await load();
   const hl = new DataView(buf).getUint32(0, true);
   const head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, hl)));
   const nv = head.pieces.reduce((a, p) => a + p.nv, 0), ni = head.pieces.reduce((a, p) => a + p.ni, 0);
@@ -33,7 +46,7 @@ async function init(stage) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(24, 1, 0.1, 100);
 
-  // studio environment for reflections: a dim room with a few soft light panels
+  // studio environment for reflections: a dark room with a few soft light panels
   {
     const es = new THREE.Scene();
     es.add(new THREE.Mesh(new THREE.BoxGeometry(30, 30, 30), new THREE.MeshBasicMaterial({ color: new THREE.Color(.10, .11, .13), side: THREE.BackSide })));
@@ -53,14 +66,15 @@ async function init(stage) {
   scene.add(key);
   scene.add(new THREE.HemisphereLight(0xdfe8f5, 0x8a7f6a, .55));
 
-  const pal = PALETTES[stage.dataset.palette] || PALETTES.original;
+  const light = stage.dataset.palette === 'light';
+  const pal = PALETTES[stage.dataset.palette] || PALETTES.site;
   const mats = {
-    blue: new THREE.MeshPhysicalMaterial({ color: pal.blue, roughness: .3, metalness: .05, clearcoat: 1, clearcoatRoughness: .14, envMapIntensity: 1.05 }),
-    orange: new THREE.MeshPhysicalMaterial({ color: pal.orange, roughness: .3, metalness: .72, clearcoat: .5, clearcoatRoughness: .25, envMapIntensity: 1.15 })
+    blue: new THREE.MeshPhysicalMaterial({ color: pal.blue, roughness: light ? .36 : .3, metalness: .05, clearcoat: 1, clearcoatRoughness: .14, envMapIntensity: light ? .8 : 1.15 }),
+    orange: new THREE.MeshPhysicalMaterial({ color: pal.orange, roughness: .3, metalness: .78, clearcoat: .5, clearcoatRoughness: .25, envMapIntensity: 1.2 })
   };
 
   let seed = 5; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
-  const root = new THREE.Group(); scene.add(root);
+  const tree = new THREE.Group(); scene.add(tree);
   const leaves = [];
   let vo = 0, io = 0;
   for (const p of head.pieces) {
@@ -82,7 +96,7 @@ async function init(stage) {
     geo.setIndex(new THREE.BufferAttribute(index, 1));
     geo.computeVertexNormals();
     const mesh = new THREE.Mesh(geo, mats[p.color]); mesh.castShadow = mesh.receiveShadow = true;
-    const g = new THREE.Group(); g.position.set(p.cx * S, p.cy * S, 0); g.add(mesh); root.add(g);
+    const g = new THREE.Group(); g.position.set(p.cx * S, p.cy * S, 0); g.add(mesh); tree.add(g);
     if (p.kind === 'leaf') {
       // leaves sit in the gaps of the logo, so they can float in front of or behind the branches
       const front = rnd() < .58;
@@ -94,13 +108,15 @@ async function init(stage) {
   }
   // soft contact shadow under the trunk
   const sc = document.createElement('canvas'); sc.width = sc.height = 256; const sx = sc.getContext('2d');
-  const sg = sx.createRadialGradient(128, 128, 0, 128, 128, 128); sg.addColorStop(0, 'rgba(18,35,61,.42)'); sg.addColorStop(.35, 'rgba(18,35,61,.2)'); sg.addColorStop(1, 'rgba(18,35,61,0)');
+  const sg = sx.createRadialGradient(128, 128, 0, 128, 128, 128);
+  const ink = light ? '4,10,20' : '18,35,61';
+  sg.addColorStop(0, `rgba(${ink},${light ? .7 : .3})`); sg.addColorStop(.35, `rgba(${ink},${light ? .35 : .14})`); sg.addColorStop(1, `rgba(${ink},0)`);
   sx.fillStyle = sg; sx.fillRect(0, 0, 256, 256);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false, toneMapped: false }));
-  floor.rotation.x = -Math.PI / 2; floor.position.set(0, -1.56, 0); floor.scale.set(3.6, .9, 1); root.add(floor);
-  stage.addEventListener('tree:palette', (e) => { const q = PALETTES[e.detail]; if (!q) return; mats.blue.color.setHex(q.blue); mats.orange.color.setHex(q.orange); if (!run) draw(performance.now()); });
+  const shadowTex = new THREE.CanvasTexture(sc); shadowTex.colorSpace = THREE.SRGBColorSpace;
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, toneMapped: false }));
+  floor.rotation.x = -Math.PI / 2; floor.position.set(0, -1.56, 0); floor.scale.set(3.6, .9, 1); tree.add(floor);
 
-  let px = 0, py = 0, yaw = reduce ? -.42 : -.5, pitch = 0;
+  let px = 0, py = 0, yaw = reduce ? -.42 : -.75, pitch = 0;
   if (!reduce) addEventListener('pointermove', (e) => { const r = stage.getBoundingClientRect(); px = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - .5) * 2)); py = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - .5) * 2)); }, { passive: true });
 
   function draw(now) {
@@ -110,7 +126,7 @@ async function init(stage) {
       pitch += (py * .1 - pitch) * .04;
       for (const l of leaves) { l.mesh.rotation.x = l.rx + Math.sin(t * .7 + l.ph) * .035; l.mesh.rotation.y = l.ry + Math.cos(t * .55 + l.ph) * .05; }
     }
-    root.rotation.set(pitch, yaw, 0);
+    tree.rotation.set(pitch, yaw, 0);
     renderer.render(scene, camera);
   }
   function resize() {
@@ -123,10 +139,10 @@ async function init(stage) {
   }
   let raf = 0, run = false, vis = true;
   const loop = (now) => { draw(now); raf = requestAnimationFrame(loop); };
-  const start = () => { if (!run && vis && !document.hidden && !reduce) { run = true; raf = requestAnimationFrame(loop); } };
+  const start = () => { if (!run && vis && !document.hidden && !reduce && stage.isConnected) { run = true; raf = requestAnimationFrame(loop); } };
   const stop = () => { run = false; cancelAnimationFrame(raf); };
-  new ResizeObserver(resize).observe(stage);
-  new IntersectionObserver(([en]) => { vis = en.isIntersecting; vis ? start() : stop(); }).observe(stage);
+  new ResizeObserver(() => { if (stage.isConnected) resize(); else { stop(); renderer.dispose(); } }).observe(stage);
+  new IntersectionObserver(([en]) => { vis = en.isIntersecting && stage.isConnected; vis ? start() : stop(); }).observe(stage);
   document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
   resize(); start();
   stage.classList.add('tree3--on');
