@@ -18,7 +18,7 @@ function townPage(c) {
 }
 
 const visit = (town) => [
-  ['In the office', `Our office at 529 N Lake St in Mundelein is the closest Calderwood desk to ${town}, with parking out front.`],
+  ['In the office', `Our office at 529 N Lake St in Mundelein is the closest Calderwood desk to ${town}.`],
   ['By phone or text', `Call or text ${OFFICE.phone}. Most quotes are done in one conversation.`],
   ['By email and Zoom', 'Documents by email and signing over Zoom when you cannot come in.'],
   ['In your language', 'English, Spanish or Turkish. Tell us which when you call.'],

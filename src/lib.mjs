@@ -149,7 +149,8 @@ export const orgSchema = () => ({
   '@context': 'https://schema.org', '@type': 'InsuranceAgency', '@id': SITE + '/#agency',
   name: OFFICE.name, url: SITE + '/', telephone: OFFICE.phone, image: SITE + '/logo.png',
   address: { '@type': 'PostalAddress', streetAddress: OFFICE.street, addressLocality: OFFICE.city, addressRegion: OFFICE.region, postalCode: OFFICE.zip, addressCountry: 'US' },
-  geo: { '@type': 'GeoCoordinates', latitude: 42.2622, longitude: -88.0045 },
+  geo: { '@type': 'GeoCoordinates', latitude: OFFICE.lat, longitude: OFFICE.lng },
+  hasMap: 'https://www.google.com/maps/search/?api=1&query=529+N+Lake+St+Mundelein+IL+60060',
   openingHoursSpecification: [
     { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'], opens: '08:30', closes: '17:30' },
     { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Friday', opens: '08:30', closes: '17:00' }],
@@ -180,6 +181,16 @@ function header(page) {
   <div class="sheet" id="sheet">${sheetLinks}<div class="lang" aria-label="Language">${langLinks}</div><a href="tel:${OFFICE.tel}">${L.call} ${OFFICE.phone}</a></div>`;
 }
 
+function mapSection(page) {
+  const L = UI[page.lang];
+  const T = { en: ['Visit the office', 'Lake Street (Route 45) in Mundelein. Stop by during office hours or call ahead to set a time.', 'Map of the Calderwood Insurance office'], es: ['Visite la oficina', 'En Lake Street (Ruta 45), Mundelein. Pase en horario de oficina o llame antes para fijar una hora.', 'Mapa de la oficina de Calderwood Insurance'], tr: ['Ofisi ziyaret edin', 'Mundelein’de Lake Street (Route 45) üzerinde. Çalışma saatlerinde uğrayın ya da önceden arayıp saat belirleyin.', 'Calderwood Insurance ofisinin haritası'] }[page.lang];
+  return `<section class="mapsec" aria-labelledby="map-h"><div class="map" data-map data-lat="${OFFICE.lat}" data-lng="${OFFICE.lng}" data-label="Calderwood Insurance Agency">
+  <div class="map__canvas" role="region" aria-label="${T[2]}"></div><img class="map__mark" src="/assets/brand/profil_bg_renkli.svg" alt="" hidden>
+  <div class="wrap map__wrap"><div class="map__card"><span class="label">${T[0]}</span><h2 id="map-h">${OFFICE.street}<br>${OFFICE.city}, ${OFFICE.region} ${OFFICE.zip}</h2><p class="muted">${T[1]}</p>
+  <dl class="mhours">${L.days.map(([d, h]) => `<dt>${d}</dt><dd>${h}</dd>`).join('')}</dl>
+  <div class="btn-row">${btn(L.directions, OFFICE.maps, 'primary', true)}<a class="btn btn--secondary" href="tel:${OFFICE.tel}">${L.call} ${OFFICE.phone}</a></div></div></div></div></section>`;
+}
+
 function footer(page) {
   const L = UI[page.lang];
   const isEn = page.lang === 'en';
@@ -187,7 +198,7 @@ function footer(page) {
     : (page.lang === 'es' ? [['Seguro de auto en Mundelein', '/es/seguro-de-auto-mundelein'], ['Seguro de casa', '/es/seguro-de-casa'], ['Seguro de inquilinos', '/es/seguro-de-inquilinos'], ['Requisitos de seguro de auto', '/es/blog/requisitos-seguro-de-auto-illinois'], ['Pida una cotización', '/es/cotizacion']] : [['Türkçe sigorta', '/tr'], ['Teklif alın', '/tr/teklif']]).map(([l, p]) => `<li><a href="${p}">${l}</a></li>`).join('');
   const colB = isEn ? [['Mundelein & nearby towns', '/areas'], ['Chicago', '/insurance-agent-chicago'], ['Illinois', '/insurance-agency-illinois'], ['Reviews', '/reviews'], ['About us', '/about'], ['Blog', '/blog'], ['Contact', '/contact'], ['Español', '/es'], ['Türkçe', '/tr']].map(([l, p]) => `<li><a href="${p}">${l}</a></li>`).join('')
     : [['Auto insurance', '/insurance/auto'], ['Home insurance', '/insurance/home'], ['Reviews', '/reviews'], ['About us', '/about'], ['Contact', '/contact']].map(([l, p]) => `<li><a href="${p}" lang="en">${l}</a></li>`).join('');
-  return `<footer class="closing" id="contact-footer"><div class="wrap">
+  return `<footer class="closing" id="contact-footer"><div class="ftree" data-footer-tree aria-hidden="true"><canvas></canvas></div><div class="wrap">
   <img class="brand-foot" src="${CLIENT.logoWhite}" alt="Calderwood" width="260" height="34"><div class="close-row"><div><h2>${L.closeH}</h2><p>${L.closeP}</p></div><div class="btn-row">${btn(L.quote, QUOTE_PATH[page.lang], 'light')}<a class="btn btn--secondary" style="color:#fff;border-color:#fff" href="sms:${OFFICE.sms}">${L.text} ${OFFICE.phone}</a></div></div>
   <div class="visit">
     <div><h3>${L.visitH}</h3><p class="addr">${OFFICE.street}<br>${OFFICE.city}, ${OFFICE.region} ${OFFICE.zip}</p><a href="${OFFICE.maps}">${L.directions}</a>
@@ -228,9 +239,12 @@ ${schemas.map(s => `<script type="application/ld+json">${JSON.stringify(s)}</scr
 ${header(page)}
 <main id="top">
 ${page.body}
+${page.noMap ? '' : mapSection(page)}
 </main>
 ${footer(page)}
-<script src="/assets/site.js?v=${BUILD}"></script>${page.tree ? '\n<script type="module" src="/assets/tree3d.js?v=${BUILD}"></script>' : ''}
+<script src="/assets/site.js?v=${BUILD}"></script>
+<script src="/assets/map.js?v=${BUILD}" defer></script>
+<script type="module" src="/assets/footer-tree.js?v=${BUILD}"></script>${page.tree ? '\n<script type="module" src="/assets/tree3d.js?v=${BUILD}"></script>' : ''}
 </body>
 </html>`;
 }
