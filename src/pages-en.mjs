@@ -1,5 +1,5 @@
 import { OFFICE, PRODUCTS, ICON, IMG, CLIENT } from './data.mjs';
-import { photo, treeHero, hero, section, crumbs, quoteStarter, productCards, reviewCards, faq, faqSchema, steps, areasMap, townLinks, quoteBtn, callBtn, btn, ratingFact, esc } from './lib.mjs';
+import { photo, treeHero, hero, section, crumbs, quoteStarter, productCards, reviewCards, faq, faqSchema, steps, areasMap, townLinks, quoteBtn, callBtn, btn, ratingFact, esc, UI } from './lib.mjs';
 
 const ALT_HOME = { en: '/', es: '/es', tr: '/tr' };
 const ALT_QUOTE = { en: '/get-a-quote', es: '/es/cotizacion', tr: '/tr/teklif' };
@@ -9,7 +9,7 @@ ${[[CLIENT.seyda, 'Seyda Calderwood', 'Founder. More than two decades in financi
    [CLIENT.casey, 'Casey Calderwood', 'Founder and policy strategy advisor. Runs the office day to day.'],
    ['BV', 'Bianca Vargas', 'Calderwood team. Named in our Google reviews for quick, same-day help.'],
    ['H', 'Heather', 'Calderwood team. Handles home, auto and umbrella policies with clients.']]
-  .map(([i, n, r]) => `<article class="person">${i.startsWith('http') ? `<div class="person__pic"><img src="${i}" alt="${n}" loading="lazy" width="450" height="450"></div>` : `<div class="person__pic" role="img" aria-label="${n}">${i}</div>`}<div class="person__body"><h3>${n}</h3><p>${r}</p></div></article>`).join('')}
+  .map(([i, n, r]) => `<article class="person">${i.startsWith('/') ? `<div class="person__pic"><img src="${i}" alt="${n}" loading="lazy" width="450" height="450"></div>` : `<div class="person__pic" role="img" aria-label="${n}">${i}</div>`}<div class="person__body"><h3>${n}</h3><p>${r}</p></div></article>`).join('')}
 </div>`;
 
 const posts3 = `<div class="posts">
@@ -18,13 +18,13 @@ const posts3 = `<div class="posts">
 </div>`;
 
 const home = {
-  path: '/', lang: 'en', alt: ALT_HOME, section: '/', tree: true,
+  path: '/', lang: 'en', alt: ALT_HOME, section: '/',
   title: 'Insurance Agency in Mundelein, IL | Calderwood Insurance',
   desc: 'Family-owned insurance agency on Lake Street in Mundelein. Auto, home, renters and life insurance in English, Spanish and Turkish. Call (224) 475-0195.',
-  body: treeHero({
+  body: treeHero({ lang: 'en',
     h1: 'Family-owned insurance agency in Mundelein, IL',
     lead: 'Auto, home, renters and life insurance for Lake County families, from our office at 529 N Lake St. We work in English, Spanish and Turkish, in person, by phone or by text.',
-    buttons: quoteBtn() + callBtn(),
+    buttons: btn(UI.en.quote, '/get-a-quote', 'light', true) + callBtn('en', 'ghost'),
     facts: [ratingFact(), `${ICON.shield} Licensed in Illinois and Wisconsin`, `${ICON.globe} English, Español, Türkçe`],
     picture: { lang: 'en', html: quoteStarter('en') },
   })

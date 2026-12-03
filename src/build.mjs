@@ -48,7 +48,7 @@ for (const page of pages) {
 }
 fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 for (const f of ['site.css', 'site.js', 'tree3d.js']) fs.copyFileSync(path.resolve('src/assets', f), path.join(OUT, 'assets', f));
-fs.cpSync(path.resolve('src/assets/brand'), path.join(OUT, 'assets/brand'), { recursive: true });
+for (const d of ['brand', 'team']) fs.cpSync(path.resolve('src/assets', d), path.join(OUT, 'assets', d), { recursive: true });
 
 // sitemap with hreflang alternates, for the live Next.js build
 const urls = pages.filter(p => !p.noindex && !p.raw).map(p => {

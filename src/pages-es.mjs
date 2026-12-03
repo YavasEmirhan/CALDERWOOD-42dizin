@@ -1,5 +1,5 @@
 import { OFFICE, ICON } from './data.mjs';
-import { photo, treeHero, hero, section, crumbs, quoteStarter, faq, faqSchema, steps, lawCard, quoteBtn, callBtn, btn, ratingFact } from './lib.mjs';
+import { photo, treeHero, hero, section, crumbs, quoteStarter, faq, faqSchema, steps, lawCard, quoteBtn, callBtn, btn, ratingFact, UI } from './lib.mjs';
 
 const ALT_HOME = { en: '/', es: '/es', tr: '/tr' };
 const ALT_QUOTE = { en: '/get-a-quote', es: '/es/cotizacion', tr: '/tr/teklif' };
@@ -28,13 +28,13 @@ export function localForm(lang) {
 }
 
 const esHome = {
-  path: '/es', lang: 'es', alt: ALT_HOME, tree: true, crumbs: [['Inicio', '/es']],
+  path: '/es', lang: 'es', alt: ALT_HOME, crumbs: [['Inicio', '/es']],
   title: 'Agencia de Seguros en Mundelein, IL | Hablamos Español',
   desc: 'Calderwood Insurance Agency en Mundelein: seguro de auto, casa e inquilinos con atención en español. Llame o mande texto al (224) 475-0195.',
-  body: treeHero({
+  body: treeHero({ lang: 'es',
     h1: 'Agencia de seguros en Mundelein, IL. Hablamos español.',
     lead: 'Seguro de auto, casa, inquilinos y vida para familias de Mundelein y el condado de Lake. Le explicamos cada parte de la póliza en español, en la oficina de 529 N Lake St, por teléfono o por texto.',
-    buttons: quoteBtn('es') + callBtn('es'), facts: [ratingFact('es'), `${ICON.shield} Licencia en Illinois y Wisconsin`],
+    buttons: btn(UI.es.quote, '/es/cotizacion', 'light', true) + callBtn('es', 'ghost'), facts: [ratingFact('es'), `${ICON.shield} Licencia en Illinois y Wisconsin`],
     picture: { lang: 'es', html: quoteStarter('es') },
   })
   + section({ id: 'seguros', head: 'Seguros que ofrecemos en español', intro: 'Elija una página para ver qué cubre y qué datos le vamos a pedir.', body: `<div class="plist">${[['auto', 'Seguro de auto', 'Responsabilidad civil, choque, cobertura amplia y conductor sin seguro.', '/es/seguro-de-auto-mundelein'], ['home', 'Seguro de casa', 'La casa, sus cosas y su responsabilidad, con los extras que necesita una casa en Illinois.', '/es/seguro-de-casa'], ['renters', 'Seguro de inquilinos', 'Sus pertenencias y su responsabilidad en un apartamento o casa rentada.', '/es/seguro-de-inquilinos']].map(([i, h, p, u]) => `<a class="pcard" href="${u}"><span class="icon">${ICON[i]}</span><h3>${h}</h3><p>${p}</p><span class="go">Ver ${h.toLowerCase()}${ICON.arrow.replace('<svg', '<svg width="16" height="16"')}</span></a>`).join('')}</div>` })
