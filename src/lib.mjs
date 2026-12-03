@@ -2,6 +2,7 @@ import { SITE, OFFICE, REVIEWS, PRODUCTS, TOWNS, ICON, IMG, CLIENT } from './dat
 
 export const photo = (k, eager = true) => { const i = IMG[k]; return `<figure class="photo"><img src="${i.src}" alt="${esc(i.alt)}" width="1600" height="1200" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></figure>`; };
 
+const BUILD = Date.now().toString(36);
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /* ---------- chrome strings ---------- */
@@ -214,7 +215,7 @@ ${page.noindex ? '<meta name="robots" content="noindex">' : ''}
 <link rel="icon" href="/assets/brand/profil_bg_renkli.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=${BUILD}">
 ${schemas.map(s => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n')}
 </head>
 <body>
@@ -223,7 +224,7 @@ ${header(page)}
 ${page.body}
 </main>
 ${footer(page)}
-<script src="/assets/site.js"></script>${page.tree ? '\n<script type="module" src="/assets/tree3d.js"></script>' : ''}
+<script src="/assets/site.js?v=${BUILD}"></script>${page.tree ? '\n<script type="module" src="/assets/tree3d.js?v=${BUILD}"></script>' : ''}
 </body>
 </html>`;
 }
