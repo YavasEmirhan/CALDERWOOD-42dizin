@@ -1,4 +1,3 @@
-import { footerScene } from './footer-scene.mjs';
 import { SITE, OFFICE, REVIEWS, PRODUCTS, TOWNS, ICON, IMG, CLIENT } from './data.mjs';
 
 export const photo = (k, eager = true) => { const i = IMG[k]; return `<figure class="photo"><img src="${i.src}" alt="${esc(i.alt)}" width="1600" height="1200" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></figure>`; };
@@ -199,7 +198,7 @@ function footer(page) {
     : (page.lang === 'es' ? [['Seguro de auto en Mundelein', '/es/seguro-de-auto-mundelein'], ['Seguro de casa', '/es/seguro-de-casa'], ['Seguro de inquilinos', '/es/seguro-de-inquilinos'], ['Requisitos de seguro de auto', '/es/blog/requisitos-seguro-de-auto-illinois'], ['Pida una cotización', '/es/cotizacion']] : [['Türkçe sigorta', '/tr'], ['Teklif alın', '/tr/teklif']]).map(([l, p]) => `<li><a href="${p}">${l}</a></li>`).join('');
   const colB = isEn ? [['Mundelein & nearby towns', '/areas'], ['Chicago', '/insurance-agent-chicago'], ['Illinois', '/insurance-agency-illinois'], ['Reviews', '/reviews'], ['About us', '/about'], ['Blog', '/blog'], ['Contact', '/contact'], ['Español', '/es'], ['Türkçe', '/tr']].map(([l, p]) => `<li><a href="${p}">${l}</a></li>`).join('')
     : [['Auto insurance', '/insurance/auto'], ['Home insurance', '/insurance/home'], ['Reviews', '/reviews'], ['About us', '/about'], ['Contact', '/contact']].map(([l, p]) => `<li><a href="${p}" lang="en">${l}</a></li>`).join('');
-  return `<footer class="closing" id="contact-footer"><div class="fscene" aria-hidden="true">${footerScene()}</div><div class="wrap">
+  return `<footer class="closing" id="contact-footer"><div class="wrap">
   <img class="brand-foot" src="${CLIENT.logoWhite}" alt="Calderwood" width="260" height="34"><div class="close-row"><div><h2>${L.closeH}</h2><p>${L.closeP}</p></div><div class="btn-row">${btn(L.quote, QUOTE_PATH[page.lang], 'light')}<a class="btn btn--secondary" style="color:#fff;border-color:#fff" href="sms:${OFFICE.sms}">${L.text} ${OFFICE.phone}</a></div></div>
   <div class="visit">
     <div><h3>${L.visitH}</h3><p class="addr">${OFFICE.street}<br>${OFFICE.city}, ${OFFICE.region} ${OFFICE.zip}</p><a href="${OFFICE.maps}">${L.directions}</a>

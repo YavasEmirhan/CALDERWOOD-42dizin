@@ -378,9 +378,6 @@ main{padding-top:var(--nav)}
 .leaflet-control-attribution{font-size:11px}
 @media (max-width:1023px){.map{height:auto}.map__canvas{position:relative;height:360px}.map__wrap{position:relative;inset:auto;height:auto;padding:0;width:100%}.map__card{width:100%;border-radius:0;box-shadow:none;padding:var(--s-6) var(--gut)}}
 
-/* footer landscape */
-.closing{padding-top:0}
-.fscene{background:linear-gradient(180deg,var(--paper-2),#F7F5EF 40%);line-height:0;position:relative;z-index:1}
-.fscene__art{display:block;margin-bottom:-2px;width:100%;height:clamp(300px,32vw,520px)}
-.closing > .wrap{padding-top:var(--s-5)}
+/* footer: classic, quiet */
+.closing{border-top:2px solid var(--orange)}
 
