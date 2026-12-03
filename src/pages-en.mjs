@@ -155,4 +155,17 @@ const credits = {
   body: section({ body: `${crumbs([['Home', '/'], ['Photo credits', '/photo-credits']])}<div class="prose"><h1>Photo credits</h1><p>Photographs of Seyda and Casey Calderwood and the logo belong to Calderwood Insurance Agency. The other photographs are used under the licenses below.</p><ul class="credits-list">${Object.values(IMG).filter(i => !seenImg.has(i.src) && seenImg.add(i.src)).map(i => `<li>${esc(i.alt)}: <a href="${i.link}">${esc(i.by)}</a>, ${i.lic}</li>`).join('')}</ul></div>` }),
 };
 
-export default [credits, home, insuranceHub, areas, getQuote, reviews, about, contact, privacy, thanks, redirect];
+// Preview of the 3D logo tree (not linked from the menu, not indexed)
+const treePreview = {
+  path: '/tree-3d', lang: 'en', noindex: true, noMap: true,
+  title: 'Calderwood tree, 3D preview',
+  desc: 'Preview of the Calderwood logo tree modeled in 3D.',
+  body: `<section class="tree3sec"><div class="wrap"><h1 class="tree3__title">The Calderwood tree in 3D</h1>
+<div class="tree3" data-tree-logo data-palette="original" role="img" aria-label="The Calderwood logo tree as a 3D model"><canvas></canvas></div>
+<div class="tree3__tools" role="group" aria-label="Colors"><button type="button" class="btn btn--secondary" data-tree-palette="original" aria-pressed="true">Logo colors</button><button type="button" class="btn btn--secondary" data-tree-palette="site" aria-pressed="false">Site colors</button></div>
+</div></section>
+<script type="module" src="/assets/tree-logo.js?v=${Date.now()}"></script>
+<script>document.querySelectorAll('[data-tree-palette]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('[data-tree-palette]').forEach(function(o){o.setAttribute('aria-pressed',o===b)});document.querySelector('[data-tree-logo]').dispatchEvent(new CustomEvent('tree:palette',{detail:b.dataset.treePalette}))})})</script>`
+};
+
+export default [treePreview, credits, home, insuranceHub, areas, getQuote, reviews, about, contact, privacy, thanks, redirect];
