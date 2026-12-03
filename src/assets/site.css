@@ -363,7 +363,7 @@ main{padding-top:var(--nav)}
 .map{position:relative;height:clamp(520px,62vh,640px)}
 .map__canvas{position:absolute;inset:0;z-index:0;background:var(--paper-2)}
 .map__canvas .leaflet-tile-pane{filter:grayscale(1) sepia(.22) brightness(1.04) contrast(.92)}
-.map__wrap{position:relative;z-index:500;height:100%;display:flex;align-items:center;pointer-events:none}
+.map__wrap{position:absolute;inset:0;margin:0 auto;z-index:500;height:100%;display:flex;align-items:center;pointer-events:none}
 .map__card{pointer-events:auto;width:min(440px,100%);background:#fff;border-radius:var(--r-lg);padding:var(--s-7);box-shadow:0 1px 0 var(--line),0 30px 60px -30px rgba(18,35,61,.45)}
 .map__card h2{font-size:clamp(26px,1.2vw + 18px,34px);margin:4px 0 var(--s-4)}
 .map__card .btn-row{margin-top:var(--s-5)}
@@ -376,7 +376,7 @@ main{padding-top:var(--nav)}
 @keyframes pinpulse{0%{opacity:.7;transform:scale(.7)}100%{opacity:0;transform:scale(1.5)}}
 .leaflet-container{font:inherit}
 .leaflet-control-attribution{font-size:11px}
-@media (max-width:1023px){.map{height:auto}.map__canvas{position:relative;height:360px}.map__wrap{height:auto;padding:0;width:100%}.map__card{width:100%;border-radius:0;box-shadow:none;padding:var(--s-6) var(--gut)}}
+@media (max-width:1023px){.map{height:auto}.map__canvas{position:relative;height:360px}.map__wrap{position:relative;inset:auto;height:auto;padding:0;width:100%}.map__card{width:100%;border-radius:0;box-shadow:none;padding:var(--s-6) var(--gut)}}
 
 /* footer scene: sky, hill, tree, cloud; roots behind the whole footer */
 .closing{--pad:clamp(300px,30vw,420px);position:relative;overflow:hidden;padding-top:var(--pad);background:linear-gradient(180deg,#8eabb7 0,#b2c5ca calc(var(--pad) * .8),#c4d2d4 var(--pad),var(--navy-deep) var(--pad))}
