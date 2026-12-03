@@ -72,7 +72,7 @@ function init(stage) {
     }
   }
   const GROUND = -2.2;
-  branch(new THREE.Vector3(0, GROUND, 0), new THREE.Vector3(0, 1, 0), 2.3, .24, 0);
+  branch(new THREE.Vector3(0, GROUND, 0), new THREE.Vector3(0, 1, 0), 2.7, .28, 0);
   const ROOTS = 9;
   for (let i = 0; i < ROOTS; i++) {
     const a = (i / ROOTS) * Math.PI * 2 + rnd() * .4;
@@ -120,8 +120,8 @@ function init(stage) {
   const leafGeo = new THREE.ShapeGeometry(s, 5);
   const leafMat = new THREE.MeshStandardMaterial({ color: 0xab8c35, emissive: 0x2a2006, roughness: .45, metalness: .25, side: THREE.DoubleSide });
   const leafMat2 = new THREE.MeshStandardMaterial({ color: 0xd8c27e, roughness: .5, metalness: .1, side: THREE.DoubleSide });
-  const PER = 5, L = [];
-  for (const t of tips) for (let k = 0; k < PER; k++) L.push({ light: rnd() < .3, pos: t.clone().add(new THREE.Vector3((rnd() - .5) * .8, (rnd() - .3) * .6, (rnd() - .5) * .8)), rot: new THREE.Euler(rnd() * 6.3, rnd() * 6.3, rnd() * 6.3), size: .38 + rnd() * .4, ph: rnd() * 6.3 });
+  const PER = 8, L = [];
+  for (const t of tips) for (let k = 0; k < PER; k++) L.push({ light: rnd() < .3, pos: t.clone().add(new THREE.Vector3((rnd() - .5) * .8, (rnd() - .3) * .6, (rnd() - .5) * .8)), rot: new THREE.Euler(rnd() * 6.3, rnd() * 6.3, rnd() * 6.3), size: .45 + rnd() * .5, ph: rnd() * 6.3 });
   const A = new THREE.InstancedMesh(leafGeo, leafMat, L.length), B = new THREE.InstancedMesh(leafGeo, leafMat2, L.length);
   let ai = 0, bi = 0; for (const l of L) { l.mesh = l.light ? B : A; l.i = l.light ? bi++ : ai++; }
   A.count = ai; B.count = bi; A.frustumCulled = false; B.frustumCulled = false; crown.add(A, B);

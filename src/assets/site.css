@@ -362,7 +362,7 @@ main{padding-top:var(--nav)}
 .mapsec{position:relative;background:var(--paper-2)}
 .map{position:relative;height:clamp(520px,62vh,640px)}
 .map__canvas{position:absolute;inset:0;z-index:0;background:var(--paper-2)}
-.map__canvas .leaflet-tile-pane{filter:saturate(.55) sepia(.18) contrast(.97)}
+.map__canvas .leaflet-tile-pane{filter:grayscale(1) sepia(.22) brightness(1.04) contrast(.92)}
 .map__wrap{position:relative;z-index:500;height:100%;display:flex;align-items:center;pointer-events:none}
 .map__card{pointer-events:auto;width:min(440px,100%);background:#fff;border-radius:var(--r-lg);padding:var(--s-7);box-shadow:0 1px 0 var(--line),0 30px 60px -30px rgba(18,35,61,.45)}
 .map__card h2{font-size:clamp(26px,1.2vw + 18px,34px);margin:4px 0 var(--s-4)}
@@ -386,3 +386,5 @@ main{padding-top:var(--nav)}
 .ftree::before{content:"";position:absolute;left:50%;top:50%;width:min(300px,50vw);aspect-ratio:1.2;transform:translate(-50%,-50%);background:url(brand/profil_renkli_crop.svg) center/contain no-repeat;opacity:.12;filter:brightness(4)}
 .ftree.ftree--on::before{display:none}
 @media (max-width:640px){.ftree{height:300px}}
+
+.map__mark{display:none!important}

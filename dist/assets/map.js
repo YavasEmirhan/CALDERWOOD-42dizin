@@ -16,9 +16,9 @@
     const map = L.map(box.querySelector('.map__canvas'), { scrollWheelZoom: false, zoomControl: false, attributionControl: true, dragging: !L.Browser.mobile, tap: false })
       .setView([lat, wide ? lng - 0.006 : lng], 16);
     L.control.zoom({ position: 'bottomright' }).addTo(map);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-      maxZoom: 19, subdomains: 'abcd',
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
     const icon = L.divIcon({ className: 'pin', iconSize: [56, 68], iconAnchor: [28, 66], html: `<span class="pin__dot"><img src="${box.querySelector('.map__mark').src}" alt=""></span>` });
     L.marker([lat, lng], { icon, title: box.dataset.label, keyboard: false }).addTo(map);
