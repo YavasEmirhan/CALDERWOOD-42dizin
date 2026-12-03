@@ -8,7 +8,7 @@ export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
 /* ---------- chrome strings ---------- */
 export const UI = {
   en: {
-    skip: 'Skip to content', home: 'Home', quote: 'Get a quote', call: 'Call', text: 'Text', menu: 'Menu',
+    skip: 'Skip to content', home: 'Home', quote: 'Get a quote', call: 'Call', text: 'Text', email: 'Email us', emailQuote: 'Email a quote request', emailSubject: 'Quote request', emailH: 'Email', menu: 'Menu',
     nav: [['Insurance', '/insurance'], ['Areas', '/areas'], ['Reviews', '/reviews'], ['About', '/about'], ['Blog', '/blog'], ['Contact', '/contact']],
     dropNote: 'Not sure what you need? Call or text the office and we will sort it out with you.',
     closeH: 'Talk to the office on Lake Street',
@@ -19,7 +19,7 @@ export const UI = {
     legal: ['Licensed in Illinois and Wisconsin', 'Privacy policy'], langName: 'English',
   },
   es: {
-    skip: 'Ir al contenido', home: 'Inicio', quote: 'Pida una cotización', call: 'Llamar', text: 'Texto', menu: 'Menú',
+    skip: 'Ir al contenido', home: 'Inicio', quote: 'Pida una cotización', call: 'Llamar', text: 'Texto', email: 'Escríbanos por email', emailQuote: 'Pida su cotización por email', emailSubject: 'Solicitud de cotización', emailH: 'Email', menu: 'Menú',
     nav: [['Auto', '/es/seguro-de-auto-mundelein'], ['Casa', '/es/seguro-de-casa'], ['Inquilinos', '/es/seguro-de-inquilinos'], ['Guía', '/es/blog/requisitos-seguro-de-auto-illinois']],
     closeH: 'Hable con la oficina de Lake Street',
     closeP: 'Llame, mande un texto o llene el formulario. Le atendemos en español, en la oficina o por teléfono y Zoom.',
@@ -29,7 +29,7 @@ export const UI = {
     legal: ['Con licencia en Illinois y Wisconsin', 'Política de privacidad'], langName: 'Español',
   },
   tr: {
-    skip: 'İçeriğe geç', home: 'Ana sayfa', quote: 'Teklif alın', call: 'Arayın', text: 'Mesaj', menu: 'Menü',
+    skip: 'İçeriğe geç', home: 'Ana sayfa', quote: 'Teklif alın', call: 'Arayın', text: 'Mesaj', email: 'E-posta gönderin', emailQuote: 'E-posta ile teklif isteyin', emailSubject: 'Sigorta teklifi talebi', emailH: 'E-posta', menu: 'Menü',
     nav: [['Sigortalar', '/tr#sigortalar'], ['Nasıl çalışıyoruz', '/tr#nasil'], ['Sorular', '/tr#sorular'], ['Ofis', '/tr#ofis']],
     closeH: 'Lake Street’teki ofisle konuşun',
     closeP: 'Arayın, mesaj atın ya da teklif formunu doldurun. Türkçe hizmet ofiste, telefonda ve Zoom’da.',
@@ -45,6 +45,7 @@ const LANG_HOME = { en: '/', es: '/es', tr: '/tr' };
 /* ---------- small components ---------- */
 export const btn = (label, href, kind = 'primary', arrow = false) => `<a class="btn btn--${kind}" href="${href}">${esc(label)}${arrow ? ICON.arrow : ''}</a>`;
 export const quoteBtn = (lang = 'en', label) => btn(label || UI[lang].quote, QUOTE_PATH[lang], 'primary', true);
+export const emailBtn = (lang = 'en', kind = 'secondary', quote = false) => `<a class="btn btn--${kind}" href="mailto:${OFFICE.email}${quote ? '?subject=' + encodeURIComponent(UI[lang].emailSubject) : ''}">${quote ? UI[lang].emailQuote : UI[lang].email}</a>`;
 export const callBtn = (lang = 'en', kind = 'secondary') => `<a class="btn btn--${kind}" href="tel:${OFFICE.tel}">${UI[lang].call} ${OFFICE.phone}</a>`;
 
 export function crumbs(items) {
@@ -59,9 +60,12 @@ export function hero({ crumbs: cr = '', h1, lead, buttons = '', facts = [], pict
 }
 
 export const AGENTS = ['agent05', 'agent02', 'agent01', 'agent03', 'agent04', 'agent06'];
+// names in the same left-to-right order as AGENTS, as given by the agency
+export const AGENT_NAMES = ['Seyda Calderwood', 'Casey Calderwood', 'Alondra Juarez', 'Bianca Vargas', 'Adriana Alonzo', 'Heather M. Johnston'];
 export const teamWall = (lang = 'en', cls = 'teamwall') => {
   const alt = { en: 'Calderwood Insurance team member', es: 'Miembro del equipo de Calderwood Insurance', tr: 'Calderwood Insurance ekibinden' }[lang];
-  return `<div class="${cls}">${AGENTS.map((f, i) => `<figure class="tw"><img src="/assets/team/${f}.webp" alt="${alt}" width="640" height="800"${i < 3 && cls === 'teamwall' ? ' fetchpriority="high"' : ' loading="lazy"'}></figure>`).join('')}</div>`;
+  if (cls === 'teamgrid') return `<div class="teamgrid">${AGENTS.map((f, i) => { const name = i === 0 && lang === 'tr' ? 'Şeyda Calderwood' : AGENT_NAMES[i]; return `<figure class="tm"><div class="tw"><img src="/assets/team/${f}.webp" alt="${name}" width="640" height="800" loading="lazy"></div><figcaption>${name}</figcaption></figure>`; }).join('')}</div>`;
+  return `<div class="${cls}">${AGENTS.map((f, i) => `<figure class="tw"><img src="/assets/team/${f}.webp" alt="${alt}" width="640" height="800"${i < 3 ? ' fetchpriority="high"' : ' loading="lazy"'}></figure>`).join('')}</div>`;
 };
 
 export function treeHero({ h1, lead, buttons = '', facts = [], picture = '', lang = 'en' }) {
@@ -147,7 +151,7 @@ export function townLinks() {
 /* ---------- schema ---------- */
 export const orgSchema = () => ({
   '@context': 'https://schema.org', '@type': 'InsuranceAgency', '@id': SITE + '/#agency',
-  name: OFFICE.name, url: SITE + '/', telephone: OFFICE.phone, image: SITE + '/logo.png',
+  name: OFFICE.name, url: SITE + '/', telephone: OFFICE.phone, email: OFFICE.email, image: SITE + '/logo.png',
   address: { '@type': 'PostalAddress', streetAddress: OFFICE.street, addressLocality: OFFICE.city, addressRegion: OFFICE.region, postalCode: OFFICE.zip, addressCountry: 'US' },
   geo: { '@type': 'GeoCoordinates', latitude: OFFICE.lat, longitude: OFFICE.lng },
   hasMap: 'https://www.google.com/maps/search/?api=1&query=529+N+Lake+St+Mundelein+IL+60060',
@@ -200,11 +204,12 @@ function footer(page) {
     : [['Auto insurance', '/insurance/auto'], ['Home insurance', '/insurance/home'], ['Reviews', '/reviews'], ['About us', '/about'], ['Contact', '/contact']].map(([l, p]) => `<li><a href="${p}" lang="en">${l}</a></li>`).join('');
   return `<footer class="closing" id="contact-footer"><div class="wrap">
   <div class="foot-top"><div><img class="brand-foot" src="${CLIENT.logoWhite}" alt="Calderwood" width="260" height="34"><div class="close-row"><div><h2>${L.closeH}</h2><p>${L.closeP}</p></div><div class="btn-row">${btn(L.quote, QUOTE_PATH[page.lang], 'light')}<a class="btn btn--secondary" style="color:#fff;border-color:#fff" href="sms:${OFFICE.sms}">${L.text} ${OFFICE.phone}</a></div></div></div>
-  <div class="tree3 tree3--foot" data-tree-logo data-palette="light" aria-hidden="true"><canvas></canvas></div></div>
+  <div class="logo3d logo3d--foot" data-logo3d data-palette="light" aria-hidden="true"><canvas></canvas></div></div>
   <div class="visit">
     <div><h3>${L.visitH}</h3><p class="addr">${OFFICE.street}<br>${OFFICE.city}, ${OFFICE.region} ${OFFICE.zip}</p><a href="${OFFICE.maps}">${L.directions}</a>
     <h3 style="margin-top:32px">${L.hoursH}</h3><dl class="hours" data-tz="America/Chicago">${L.days.map(([d, h, k]) => `<dt data-days="${k}">${d}</dt><dd>${h}</dd>`).join('')}</dl>
-    <h3 style="margin-top:32px">${L.reachH}</h3><p style="margin:0"><a href="tel:${OFFICE.tel}">${OFFICE.phone}</a></p></div>
+    <h3 style="margin-top:32px">${L.reachH}</h3><p style="margin:0"><a href="tel:${OFFICE.tel}">${OFFICE.phone}</a></p>
+    <h3 style="margin-top:32px">${L.emailH}</h3><p style="margin:0"><a href="mailto:${OFFICE.email}">${OFFICE.email}</a></p></div>
     <div><h3>${L.linksH}</h3><ul class="flinks" style="columns:1">${colA}</ul></div>
     <div><h3>${L.areasH}</h3><ul class="flinks">${colB}</ul></div>
   </div>
@@ -230,7 +235,7 @@ ${page.noindex ? '<meta name="robots" content="noindex">' : ''}
 <meta property="og:type" content="${page.ogType || 'website'}"><meta property="og:title" content="${esc(page.title)}"><meta property="og:description" content="${esc(page.desc)}"><meta property="og:url" content="${url}"><meta property="og:locale" content="${{ en: 'en_US', es: 'es_US', tr: 'tr_TR' }[page.lang]}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F7F5EF">
-<link rel="icon" href="/assets/brand/tree-icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/brand/profil_bg_renkli.svg" type="image/svg+xml">
 <script>try{if(!sessionStorage.getItem("cw-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){sessionStorage.setItem("cw-intro","1");document.documentElement.classList.add("has-intro")}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
@@ -238,7 +243,7 @@ ${page.noindex ? '<meta name="robots" content="noindex">' : ''}
 ${schemas.map(s => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n')}
 </head>
 <body>
-<div class="intro" aria-hidden="true"><div class="intro__stage" data-tree-logo data-eager data-palette="site"><img class="intro__mark" src="/assets/brand/tree-mark.svg" alt="" width="180" height="166"><canvas></canvas></div></div>
+<div class="intro" aria-hidden="true"><div class="intro__stage" data-logo3d data-eager data-palette="site"><img class="intro__mark" src="/assets/brand/profil_renkli_crop.svg" alt="" width="180" height="148"><canvas></canvas></div></div>
 ${header(page)}
 <main id="top">
 ${page.body}
@@ -247,7 +252,7 @@ ${page.noMap ? '' : mapSection(page)}
 ${footer(page)}
 <script src="/assets/site.js?v=${BUILD}"></script>
 <script src="/assets/map.js?v=${BUILD}" defer></script>
-<script type="module" src="/assets/tree-logo.js?v=${BUILD}"></script>${page.tree ? '\n<script type="module" src="/assets/tree3d.js?v=${BUILD}"></script>' : ''}
+<script type="module" src="/assets/logo3d.js?v=${BUILD}"></script>
 </body>
 </html>`;
 }

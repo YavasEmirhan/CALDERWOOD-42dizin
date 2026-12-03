@@ -4,6 +4,7 @@ export const OFFICE = {
   name: 'Calderwood Insurance Agency',
   street: '529 N Lake St',
   city: 'Mundelein', region: 'IL', zip: '60060',
+  email: 'scalderwood@allstate.com',
   phone: '(224) 475-0195', tel: '+12244750195', sms: '+12244750195',
   maps: 'https://www.google.com/maps/dir/?api=1&destination=529+N+Lake+St%2C+Mundelein%2C+IL+60060',
   lat: 42.271984, lng: -88.003918,

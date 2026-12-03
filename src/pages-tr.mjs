@@ -1,5 +1,5 @@
 import { OFFICE, ICON } from './data.mjs';
-import { treeHero, hero, section, crumbs, quoteStarter, faq, faqSchema, steps, lawCard, quoteBtn, callBtn, btn, ratingFact, UI } from './lib.mjs';
+import { treeHero, hero, section, crumbs, quoteStarter, faq, faqSchema, steps, lawCard, quoteBtn, callBtn, emailBtn, btn, ratingFact, UI } from './lib.mjs';
 import { localForm } from './pages-es.mjs';
 
 const ALT_HOME = { en: '/', es: '/es', tr: '/tr' };
@@ -41,7 +41,7 @@ const trQuote = {
   path: '/tr/teklif', lang: 'tr', alt: ALT_QUOTE, crumbs: [['Ana sayfa', '/tr'], ['Teklif', '/tr/teklif']],
   title: 'Sigorta Teklifi Alın | Türkçe Hizmet, Calderwood Insurance',
   desc: 'Araç, ev, kiracı, hayat veya iş yeri sigortası için Türkçe teklif isteyin. Calderwood Insurance Agency, Mundelein, IL.',
-  body: `<section class="hero"><div class="wrap"><div class="split split--wide"><div data-enter>${crumbs([['Ana sayfa', '/tr'], ['Teklif', '/tr/teklif']])}<h1>Sigorta teklifi alın</h1><p class="lead">Üç kısa adım. Mundelein ofisinden lisanslı bir acente, seçtiğiniz yoldan size Türkçe fiyat verir.</p>${localForm('tr')}</div><aside data-enter><div class="aside-card"><h2>Hemen konuşmak ister misiniz?</h2><p class="muted">Ofisi arayın ya da mesaj atın. Pazartesi – Perşembe 8:30 – 17:30, Cuma 17:00’ye kadar (Chicago saati).</p>${callBtn('tr')}<a class="btn btn--secondary" href="sms:${OFFICE.sms}">Mesaj ${OFFICE.phone}</a></div></aside></div></div></section>`,
+  body: `<section class="hero"><div class="wrap"><div class="split split--wide"><div data-enter>${crumbs([['Ana sayfa', '/tr'], ['Teklif', '/tr/teklif']])}<h1>Sigorta teklifi alın</h1><p class="lead">Üç kısa adım. Mundelein ofisinden lisanslı bir acente, seçtiğiniz yoldan size Türkçe fiyat verir.</p>${localForm('tr')}</div><aside data-enter><div class="aside-card"><h2>Hemen konuşmak ister misiniz?</h2><p class="muted">Ofisi arayın, mesaj atın ya da e-posta gönderin. Pazartesi – Perşembe 8:30 – 17:30, Cuma 17:00’ye kadar (Chicago saati).</p>${callBtn('tr')}<a class="btn btn--secondary" href="sms:${OFFICE.sms}">Mesaj ${OFFICE.phone}</a>${emailBtn('tr', 'secondary', true)}</div></aside></div></div></section>`,
 };
 
 export default [trHome, trQuote];

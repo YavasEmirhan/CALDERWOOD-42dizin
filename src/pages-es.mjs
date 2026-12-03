@@ -1,5 +1,5 @@
 import { OFFICE, ICON } from './data.mjs';
-import { photo, treeHero, hero, section, crumbs, quoteStarter, faq, faqSchema, steps, lawCard, quoteBtn, callBtn, btn, ratingFact, UI } from './lib.mjs';
+import { photo, treeHero, hero, section, crumbs, quoteStarter, faq, faqSchema, steps, lawCard, quoteBtn, callBtn, emailBtn, btn, ratingFact, UI } from './lib.mjs';
 
 const ALT_HOME = { en: '/', es: '/es', tr: '/tr' };
 const ALT_QUOTE = { en: '/get-a-quote', es: '/es/cotizacion', tr: '/tr/teklif' };
@@ -115,7 +115,7 @@ const esQuote = {
   path: '/es/cotizacion', lang: 'es', alt: ALT_QUOTE, crumbs: [['Inicio', '/es'], ['Cotización', '/es/cotizacion']],
   title: 'Pida una Cotización de Seguro | Calderwood, Mundelein',
   desc: 'Pida una cotización de seguro de auto, casa, inquilinos o vida en español. Calderwood Insurance Agency, Mundelein, IL.',
-  body: `<section class="hero"><div class="wrap"><div class="split split--wide"><div data-enter>${crumbs([['Inicio', '/es'], ['Cotización', '/es/cotizacion']])}<h1>Pida una cotización de seguro</h1><p class="lead">Tres pasos cortos. Un agente con licencia de la oficina de Mundelein le contacta en español con precios.</p>${localForm('es')}</div><aside data-enter><div class="aside-card"><h2>¿Prefiere hablar ahora?</h2><p class="muted">Llame o mande texto a la oficina. Lunes a jueves de 8:30 AM a 5:30 PM, viernes hasta las 5:00 PM.</p>${callBtn('es')}<a class="btn btn--secondary" href="sms:${OFFICE.sms}">Texto ${OFFICE.phone}</a></div></aside></div></div></section>`,
+  body: `<section class="hero"><div class="wrap"><div class="split split--wide"><div data-enter>${crumbs([['Inicio', '/es'], ['Cotización', '/es/cotizacion']])}<h1>Pida una cotización de seguro</h1><p class="lead">Tres pasos cortos. Un agente con licencia de la oficina de Mundelein le contacta en español con precios.</p>${localForm('es')}</div><aside data-enter><div class="aside-card"><h2>¿Prefiere hablar ahora?</h2><p class="muted">Llame, mande texto o escriba por email a la oficina. Lunes a jueves de 8:30 AM a 5:30 PM, viernes hasta las 5:00 PM.</p>${callBtn('es')}<a class="btn btn--secondary" href="sms:${OFFICE.sms}">Texto ${OFFICE.phone}</a>${emailBtn('es', 'secondary', true)}</div></aside></div></div></section>`,
 };
 
 const esPost = {

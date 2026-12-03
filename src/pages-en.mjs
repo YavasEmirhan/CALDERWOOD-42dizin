@@ -1,5 +1,5 @@
 import { OFFICE, PRODUCTS, ICON, IMG, CLIENT } from './data.mjs';
-import { photo, treeHero, teamWall, hero, section, crumbs, quoteStarter, productCards, reviewCards, faq, faqSchema, steps, areasMap, townLinks, quoteBtn, callBtn, btn, ratingFact, esc, UI } from './lib.mjs';
+import { photo, treeHero, teamWall, hero, section, crumbs, quoteStarter, productCards, reviewCards, faq, faqSchema, steps, areasMap, townLinks, quoteBtn, callBtn, emailBtn, btn, ratingFact, esc, UI } from './lib.mjs';
 
 const ALT_HOME = { en: '/', es: '/es', tr: '/tr' };
 const ALT_QUOTE = { en: '/get-a-quote', es: '/es/cotizacion', tr: '/tr/teklif' };
@@ -86,7 +86,7 @@ const getQuote = {
   title: 'Get an Insurance Quote | Calderwood Insurance, Mundelein',
   desc: 'Request an auto, home, renters, life or business insurance quote from Calderwood Insurance Agency in Mundelein, IL. Choose English, Spanish or Turkish.',
   body: `<section class="hero"><div class="wrap"><div class="split split--wide"><div data-enter>${crumbs([['Home', '/'], ['Get a quote', '/get-a-quote']])}<h1>Request an insurance quote</h1><p class="lead">Three short steps. A licensed agent from the Mundelein office calls, texts or emails you with prices, the way you choose.</p>${quoteForm('en')}</div>
-  <aside data-enter><div class="aside-card"><h2>Rather talk now?</h2><p class="muted">Call or text the office. Monday to Thursday 8:30 AM to 5:30 PM, Friday to 5:00 PM.</p>${callBtn('en', 'secondary')}<a class="btn btn--secondary" href="sms:${OFFICE.sms}">Text ${OFFICE.phone}</a><p class="muted" style="margin-top:24px;font-size:15px">Have your driver’s license and current declarations page handy. It makes the quote faster and more exact.</p></div></aside></div></div></section>`,
+  <aside data-enter><div class="aside-card"><h2>Rather talk now?</h2><p class="muted">Call, text or email the office. Monday to Thursday 8:30 AM to 5:30 PM, Friday to 5:00 PM.</p>${callBtn('en', 'secondary')}<a class="btn btn--secondary" href="sms:${OFFICE.sms}">Text ${OFFICE.phone}</a>${emailBtn('en', 'secondary', true)}<p class="muted" style="margin-top:24px;font-size:15px">Have your driver’s license and current declarations page handy. It makes the quote faster and more exact.</p></div></aside></div></div></section>`,
 };
 
 const reviews = {
@@ -113,7 +113,7 @@ const contact = {
   path: '/contact', lang: 'en', section: '/contact', crumbs: [['Home', '/'], ['Contact', '/contact']],
   title: 'Contact Calderwood Insurance | 529 N Lake St, Mundelein',
   desc: 'Call or text (224) 475-0195, visit 529 N Lake St in Mundelein, or send a message. Office hours Monday to Friday, weekends by appointment.',
-  body: `<section class="hero"><div class="wrap"><div class="split"><div data-enter>${crumbs([['Home', '/'], ['Contact', '/contact']])}<h1>Contact Calderwood Insurance in Mundelein</h1><p class="lead">Call or text ${OFFICE.phone}, stop by 529 N Lake St, or send us a message and we will get back to you.</p><ul class="rows"><li><strong>Phone</strong><p><a href="tel:${OFFICE.tel}">${OFFICE.phone}</a></p></li><li><strong>Text</strong><p><a href="sms:${OFFICE.sms}">${OFFICE.phone}</a>, the same number</p></li><li><strong>Office</strong><p>529 N Lake St, Mundelein, IL 60060. <a href="${OFFICE.maps}">Get directions</a></p></li><li><strong>Hours</strong><p>Monday to Thursday 8:30 AM – 5:30 PM, Friday 8:30 AM – 5:00 PM, weekends by appointment</p></li></ul></div>
+  body: `<section class="hero"><div class="wrap"><div class="split"><div data-enter>${crumbs([['Home', '/'], ['Contact', '/contact']])}<h1>Contact Calderwood Insurance in Mundelein</h1><p class="lead">Call or text ${OFFICE.phone}, email us, stop by 529 N Lake St, or send us a message and we will get back to you.</p><ul class="rows"><li><strong>Phone</strong><p><a href="tel:${OFFICE.tel}">${OFFICE.phone}</a></p></li><li><strong>Text</strong><p><a href="sms:${OFFICE.sms}">${OFFICE.phone}</a>, the same number</p></li><li><strong>Email</strong><p><a href="mailto:${OFFICE.email}">${OFFICE.email}</a></p></li><li><strong>Office</strong><p>529 N Lake St, Mundelein, IL 60060. <a href="${OFFICE.maps}">Get directions</a></p></li><li><strong>Hours</strong><p>Monday to Thursday 8:30 AM – 5:30 PM, Friday 8:30 AM – 5:00 PM, weekends by appointment</p></li></ul></div>
   <div data-enter><form class="steps-form" data-quote-form data-endpoint="" data-thanks="/thank-you" novalidate><!-- Live site: Web3Forms endpoint -->
   <h2 style="font-size:26px;margin-bottom:16px">Send a message</h2>
   <div class="field"><label for="c-name">Full name</label><input id="c-name" name="name" autocomplete="name" data-check="text" data-name="full name" aria-describedby="ce-name"><p class="field__error" id="ce-name"></p></div>
@@ -155,14 +155,4 @@ const credits = {
   body: section({ body: `${crumbs([['Home', '/'], ['Photo credits', '/photo-credits']])}<div class="prose"><h1>Photo credits</h1><p>Photographs of Seyda and Casey Calderwood and the logo belong to Calderwood Insurance Agency. The other photographs are used under the licenses below.</p><ul class="credits-list">${Object.values(IMG).filter(i => !seenImg.has(i.src) && seenImg.add(i.src)).map(i => `<li>${esc(i.alt)}: <a href="${i.link}">${esc(i.by)}</a>, ${i.lic}</li>`).join('')}</ul></div>` }),
 };
 
-// Preview of the 3D logo tree (not linked from the menu, not indexed)
-const treePreview = {
-  path: '/tree-3d', lang: 'en', noindex: true, noMap: true,
-  title: 'Calderwood tree, 3D preview',
-  desc: 'Preview of the Calderwood logo tree modeled in 3D.',
-  body: `<section class="tree3sec"><div class="wrap"><h1 class="tree3__title">The Calderwood tree in 3D</h1>
-<div class="tree3" data-tree-logo data-palette="site" role="img" aria-label="The Calderwood logo tree as a 3D model"><canvas></canvas></div>
-</div></section>`
-};
-
-export default [treePreview, credits, home, insuranceHub, areas, getQuote, reviews, about, contact, privacy, thanks, redirect];
+export default [credits, home, insuranceHub, areas, getQuote, reviews, about, contact, privacy, thanks, redirect];

@@ -47,7 +47,7 @@ for (const page of pages) {
   fs.writeFileSync(file, html);
 }
 fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
-for (const f of ['site.css', 'site.js', 'tree3d.js', 'map.js', 'tree-logo.js', 'tree-logo.bin']) fs.copyFileSync(path.resolve('src/assets', f), path.join(OUT, 'assets', f));
+for (const f of ['site.css', 'site.js', 'map.js', 'logo3d.js', 'logo3d.bin']) fs.copyFileSync(path.resolve('src/assets', f), path.join(OUT, 'assets', f));
 for (const d of ['brand', 'team']) fs.cpSync(path.resolve('src/assets', d), path.join(OUT, 'assets', d), { recursive: true });
 
 // sitemap with hreflang alternates, for the live Next.js build
